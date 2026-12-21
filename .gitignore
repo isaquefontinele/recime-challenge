@@ -1,0 +1,22 @@
+# Gradle / Kotlin
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.kotlin/
+*.hprof
+
+# Local config & secrets — never commit
+local.properties
+secrets.properties
+*.keystore
+*.jks
+
+# IDEs
+.idea/
+*.iml
+.fleet/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
