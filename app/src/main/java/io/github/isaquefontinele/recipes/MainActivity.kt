@@ -1,5 +1,6 @@
 package io.github.isaquefontinele.recipes
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,13 +14,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            RecipesTheme {
                 Placeholder()
             }
         }
@@ -35,8 +37,9 @@ private fun Placeholder() {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(name = "Light")
+@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun PlaceholderPreview() {
-    MaterialTheme { Placeholder() }
+    RecipesTheme { Placeholder() }
 }
