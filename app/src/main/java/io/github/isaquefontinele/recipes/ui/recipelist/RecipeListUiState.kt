@@ -1,0 +1,18 @@
+package io.github.isaquefontinele.recipes.ui.recipelist
+
+import io.github.isaquefontinele.recipes.domain.model.Recipe
+import io.github.isaquefontinele.recipes.domain.model.RecipeError
+import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
+
+data class RecipeListUiState(
+    val query: RecipeQuery = RecipeQuery(),
+    val recipes: List<Recipe> = emptyList(),
+    val isLoading: Boolean = true,
+    val error: RecipeError? = null,
+) {
+    val isInitialLoading: Boolean
+        get() = isLoading && recipes.isEmpty() && error == null
+
+    val isEmpty: Boolean
+        get() = !isLoading && error == null && recipes.isEmpty()
+}
