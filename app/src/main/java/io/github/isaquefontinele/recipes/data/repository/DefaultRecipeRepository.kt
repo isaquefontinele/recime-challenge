@@ -1,10 +1,12 @@
 package io.github.isaquefontinele.recipes.data.repository
 
 import io.github.isaquefontinele.recipes.data.mapper.toDomain
+import io.github.isaquefontinele.recipes.data.mapper.toRequest
 import io.github.isaquefontinele.recipes.data.remote.RecipeApi
 import io.github.isaquefontinele.recipes.data.remote.RecipeNotFoundException
 import io.github.isaquefontinele.recipes.domain.model.Recipe
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
+import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.domain.repository.RecipeRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerializationException
@@ -15,8 +17,8 @@ class DefaultRecipeRepository @Inject constructor(
     private val api: RecipeApi,
 ) : RecipeRepository {
 
-    override suspend fun getRecipes(): Result<List<Recipe>> = request {
-        api.getRecipes().recipes.map { it.toDomain() }
+    override suspend fun searchRecipes(query: RecipeQuery): Result<List<Recipe>> = request {
+        api.searchRecipes(query.toRequest()).recipes.map { it.toDomain() }
     }
 
     override suspend fun getRecipe(id: String): Result<Recipe> = request {

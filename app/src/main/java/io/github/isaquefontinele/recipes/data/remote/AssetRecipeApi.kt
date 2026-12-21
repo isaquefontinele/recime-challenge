@@ -3,6 +3,7 @@ package io.github.isaquefontinele.recipes.data.remote
 import android.content.res.AssetManager
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipeDto
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipesResponseDto
+import io.github.isaquefontinele.recipes.data.remote.dto.SearchRecipesRequest
 import io.github.isaquefontinele.recipes.di.IoDispatcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.delay
@@ -26,14 +27,17 @@ class AssetRecipeApi(
         @IoDispatcher ioDispatcher: CoroutineDispatcher,
     ) : this(assets, json, ioDispatcher, DEFAULT_LATENCY)
 
-    override suspend fun getRecipes(): RecipesResponseDto = withContext(ioDispatcher) {
+    override suspend fun searchRecipes(request: SearchRecipesRequest): RecipesResponseDto =
+        loadRecipes().search(request)
+
+    override suspend fun getRecipe(id: String): RecipeDto =
+        loadRecipes().recipes.firstOrNull { it.id == id } ?: throw RecipeNotFoundException(id)
+
+    private suspend fun loadRecipes(): RecipesResponseDto = withContext(ioDispatcher) {
         delay(latency)
         val body = assets.open(RECIPES_FILE).bufferedReader().use { it.readText() }
         json.decodeFromString<RecipesResponseDto>(body)
     }
-
-    override suspend fun getRecipe(id: String): RecipeDto =
-        getRecipes().recipes.firstOrNull { it.id == id } ?: throw RecipeNotFoundException(id)
 
     private companion object {
         const val RECIPES_FILE = "recipes.json"
