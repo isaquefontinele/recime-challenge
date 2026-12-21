@@ -9,4 +9,4 @@ interface RecipeApi {
     suspend fun getRecipe(id: String): RecipeDto
 }
 
-class RecipeNotFoundException(id: String) : RuntimeException("Recipe $id not found")
+class RecipeNotFoundException(val id: String) : RuntimeException("Recipe $id not found")
