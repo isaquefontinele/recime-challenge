@@ -1,0 +1,1029 @@
+{
+  "recipes": [
+    {
+      "id": "r001",
+      "title": "Creamy Pumpkin Risotto",
+      "description": "Silky arborio rice with roasted pumpkin, sage and parmesan.",
+      "servings": 4,
+      "total_time_minutes": 40,
+      "dietary_attributes": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "arborio rice",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "name": "pumpkin",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 1,
+          "unit": "l"
+        },
+        {
+          "name": "onion",
+          "quantity": 1
+        },
+        {
+          "name": "garlic",
+          "quantity": 2,
+          "unit": "cloves"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "name": "fresh sage",
+          "quantity": 6,
+          "unit": "leaves"
+        }
+      ],
+      "instructions": [
+        "Roast the diced pumpkin in the oven at 200°C for 25 minutes.",
+        "Sauté the onion and garlic in butter until soft.",
+        "Toast the rice for 2 minutes, then add the stock one ladle at a time, stirring often.",
+        "Fold in the roasted pumpkin, parmesan and chopped sage before serving."
+      ]
+    },
+    {
+      "id": "r002",
+      "title": "Greek Salad",
+      "description": "Crunchy cucumber, ripe tomatoes, olives and feta with oregano.",
+      "servings": 2,
+      "total_time_minutes": 15,
+      "dietary_attributes": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "tomato",
+          "quantity": 3
+        },
+        {
+          "name": "cucumber",
+          "quantity": 1
+        },
+        {
+          "name": "red onion",
+          "quantity": 0.5
+        },
+        {
+          "name": "kalamata olives",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "feta",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "name": "dried oregano",
+          "quantity": 1,
+          "unit": "tsp"
+        }
+      ],
+      "instructions": [
+        "Chop the tomatoes, cucumber and onion into bite-sized pieces.",
+        "Add the olives and top with a slab of feta.",
+        "Drizzle with olive oil and sprinkle with oregano."
+      ]
+    },
+    {
+      "id": "r003",
+      "title": "Margherita Pizza",
+      "description": "Classic Neapolitan-style pizza with tomato, mozzarella and basil.",
+      "servings": 4,
+      "total_time_minutes": 90,
+      "dietary_attributes": [
+        "vegetarian"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "pizza dough",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "name": "mozzarella",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "fresh basil",
+          "quantity": 1,
+          "unit": "bunch"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": "salt",
+          "quantity": 1,
+          "unit": "tsp"
+        }
+      ],
+      "instructions": [
+        "Let the dough rest for 1 hour at room temperature.",
+        "Preheat the oven to its highest setting with a tray inside.",
+        "Stretch the dough, spread the crushed tomatoes and add torn mozzarella.",
+        "Bake for 8 to 10 minutes and finish with basil and olive oil."
+      ]
+    },
+    {
+      "id": "r004",
+      "title": "Red Lentil Soup",
+      "description": "Warming spiced lentil soup with cumin and lemon.",
+      "servings": 4,
+      "total_time_minutes": 35,
+      "dietary_attributes": [
+        "vegetarian",
+        "vegan",
+        "gluten_free",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "red lentils",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "carrot",
+          "quantity": 2
+        },
+        {
+          "name": "onion",
+          "quantity": 1
+        },
+        {
+          "name": "garlic",
+          "quantity": 3,
+          "unit": "cloves"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 1.2,
+          "unit": "l"
+        },
+        {
+          "name": "lemon",
+          "quantity": 1
+        }
+      ],
+      "instructions": [
+        "Sauté the onion, carrot and garlic until soft.",
+        "Add the cumin and cook for 1 minute until fragrant.",
+        "Add the lentils and stock and simmer for 20 minutes.",
+        "Blend until smooth and finish with lemon juice."
+      ]
+    },
+    {
+      "id": "r005",
+      "title": "Lemon Herb Roast Chicken",
+      "description": "Juicy whole chicken roasted with lemon, garlic and thyme.",
+      "servings": 6,
+      "total_time_minutes": 95,
+      "dietary_attributes": [
+        "gluten_free",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "whole chicken",
+          "quantity": 1.8,
+          "unit": "kg"
+        },
+        {
+          "name": "lemon",
+          "quantity": 2
+        },
+        {
+          "name": "garlic",
+          "quantity": 1,
+          "unit": "head"
+        },
+        {
+          "name": "fresh thyme",
+          "quantity": 1,
+          "unit": "bunch"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "name": "potatoes",
+          "quantity": 800,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Preheat the oven to 200°C.",
+        "Stuff the chicken with halved lemons, garlic and thyme.",
+        "Rub with olive oil, season well and surround with potatoes.",
+        "Roast for 80 minutes until the juices run clear, then rest for 10 minutes."
+      ]
+    },
+    {
+      "id": "r006",
+      "title": "Mushroom Stroganoff",
+      "description": "A creamy, paprika-spiced mushroom stew served over rice.",
+      "servings": 4,
+      "total_time_minutes": 30,
+      "dietary_attributes": [
+        "vegetarian"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "mushrooms",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "name": "onion",
+          "quantity": 1
+        },
+        {
+          "name": "garlic",
+          "quantity": 2,
+          "unit": "cloves"
+        },
+        {
+          "name": "smoked paprika",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "sour cream",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "name": "rice",
+          "quantity": 300,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Fry the sliced mushrooms in batches until golden.",
+        "Add the onion, garlic and paprika, then pour in the stock and simmer for 5 minutes.",
+        "Stir in the sour cream off the heat and serve over rice."
+      ]
+    },
+    {
+      "id": "r007",
+      "title": "Grilled Salmon with Asparagus",
+      "description": "Simple grilled salmon fillets with charred asparagus and dill.",
+      "servings": 2,
+      "total_time_minutes": 20,
+      "dietary_attributes": [
+        "gluten_free",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "salmon fillets",
+          "quantity": 2
+        },
+        {
+          "name": "asparagus",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "lemon",
+          "quantity": 1
+        },
+        {
+          "name": "fresh dill",
+          "quantity": 1,
+          "unit": "handful"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 2,
+          "unit": "tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat a grill pan over high heat.",
+        "Brush the salmon and asparagus with olive oil and season.",
+        "Grill the salmon for 4 minutes per side and the asparagus for 5 minutes.",
+        "Serve with lemon wedges and chopped dill."
+      ]
+    },
+    {
+      "id": "r008",
+      "title": "Chickpea Curry",
+      "description": "Fragrant coconut curry with chickpeas and spinach.",
+      "servings": 4,
+      "total_time_minutes": 30,
+      "dietary_attributes": [
+        "vegetarian",
+        "vegan",
+        "gluten_free",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "chickpeas",
+          "quantity": 800,
+          "unit": "g"
+        },
+        {
+          "name": "coconut milk",
+          "quantity": 400,
+          "unit": "ml"
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "name": "onion",
+          "quantity": 1
+        },
+        {
+          "name": "garlic",
+          "quantity": 3,
+          "unit": "cloves"
+        },
+        {
+          "name": "fresh ginger",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": "curry powder",
+          "quantity": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": "spinach",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Fry the onion, garlic and ginger until golden.",
+        "Add the curry powder and cook for 1 minute.",
+        "Add the tomatoes, coconut milk and chickpeas and simmer for 15 minutes.",
+        "Stir in the spinach until wilted and serve with rice."
+      ]
+    },
+    {
+      "id": "r009",
+      "title": "Beef Tacos",
+      "description": "Spiced ground beef tacos with fresh salsa and lime.",
+      "servings": 4,
+      "total_time_minutes": 25,
+      "dietary_attributes": [
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "ground beef",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "name": "taco seasoning",
+          "quantity": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": "corn tortillas",
+          "quantity": 8
+        },
+        {
+          "name": "tomato",
+          "quantity": 2
+        },
+        {
+          "name": "red onion",
+          "quantity": 0.5
+        },
+        {
+          "name": "fresh coriander",
+          "quantity": 1,
+          "unit": "handful"
+        },
+        {
+          "name": "lime",
+          "quantity": 2
+        }
+      ],
+      "instructions": [
+        "Brown the beef in a hot pan and add the seasoning with a splash of water.",
+        "Dice the tomato and onion, mix with coriander and lime juice for a salsa.",
+        "Warm the tortillas in a dry pan.",
+        "Fill the tortillas with beef and top with salsa."
+      ]
+    },
+    {
+      "id": "r010",
+      "title": "Spaghetti Aglio e Olio",
+      "description": "Pantry pasta with garlic, chilli and olive oil.",
+      "servings": 2,
+      "total_time_minutes": 15,
+      "dietary_attributes": [
+        "vegetarian",
+        "vegan",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "spaghetti",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "garlic",
+          "quantity": 4,
+          "unit": "cloves"
+        },
+        {
+          "name": "chilli flakes",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "fresh parsley",
+          "quantity": 1,
+          "unit": "handful"
+        }
+      ],
+      "instructions": [
+        "Boil the spaghetti in salted water until al dente.",
+        "Gently fry the sliced garlic and chilli in olive oil until just golden.",
+        "Toss the pasta in the oil with a splash of cooking water and the parsley."
+      ]
+    },
+    {
+      "id": "r011",
+      "title": "Shakshuka",
+      "description": "Eggs poached in a spiced tomato and pepper sauce.",
+      "servings": 3,
+      "total_time_minutes": 30,
+      "dietary_attributes": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": 6
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 800,
+          "unit": "g"
+        },
+        {
+          "name": "red pepper",
+          "quantity": 2
+        },
+        {
+          "name": "onion",
+          "quantity": 1
+        },
+        {
+          "name": "garlic",
+          "quantity": 2,
+          "unit": "cloves"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "paprika",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "feta",
+          "quantity": 80,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Sauté the onion and peppers until soft, then add garlic and spices.",
+        "Pour in the tomatoes and simmer for 10 minutes.",
+        "Make small wells and crack in the eggs.",
+        "Cover and cook until the whites are set, then crumble over the feta."
+      ]
+    },
+    {
+      "id": "r012",
+      "title": "Thai Green Chicken Curry",
+      "description": "Aromatic green curry with chicken, bamboo shoots and basil.",
+      "servings": 4,
+      "total_time_minutes": 30,
+      "dietary_attributes": [
+        "gluten_free",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "chicken thighs",
+          "quantity": 600,
+          "unit": "g"
+        },
+        {
+          "name": "green curry paste",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "name": "coconut milk",
+          "quantity": 400,
+          "unit": "ml"
+        },
+        {
+          "name": "bamboo shoots",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "fish sauce",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": "thai basil",
+          "quantity": 1,
+          "unit": "handful"
+        }
+      ],
+      "instructions": [
+        "Fry the curry paste in a little coconut milk until fragrant.",
+        "Add the sliced chicken and cook for 5 minutes.",
+        "Pour in the remaining coconut milk and the bamboo shoots and simmer for 10 minutes.",
+        "Season with fish sauce and finish with basil."
+      ]
+    },
+    {
+      "id": "r013",
+      "title": "Banana Pancakes",
+      "description": "Fluffy pancakes sweetened with ripe banana.",
+      "servings": 2,
+      "total_time_minutes": 20,
+      "dietary_attributes": [
+        "vegetarian"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "flour",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "banana",
+          "quantity": 1
+        },
+        {
+          "name": "egg",
+          "quantity": 1
+        },
+        {
+          "name": "milk",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "name": "baking powder",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "butter",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "name": "maple syrup"
+        }
+      ],
+      "instructions": [
+        "Mash the banana and whisk with the egg and milk.",
+        "Fold in the flour and baking powder until just combined.",
+        "Cook spoonfuls of batter in a buttered pan for 2 minutes per side.",
+        "Serve with maple syrup."
+      ]
+    },
+    {
+      "id": "r014",
+      "title": "Vegetable Stir-Fry with Tofu",
+      "description": "Crispy tofu and crunchy vegetables in a ginger soy glaze.",
+      "servings": 3,
+      "total_time_minutes": 25,
+      "dietary_attributes": [
+        "vegetarian",
+        "vegan",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "name": "broccoli",
+          "quantity": 1,
+          "unit": "head"
+        },
+        {
+          "name": "red pepper",
+          "quantity": 1
+        },
+        {
+          "name": "carrot",
+          "quantity": 1
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "name": "fresh ginger",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": "sesame oil",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": "cornflour",
+          "quantity": 2,
+          "unit": "tbsp"
+        }
+      ],
+      "instructions": [
+        "Toss the cubed tofu in cornflour and fry until crispy.",
+        "Stir-fry the vegetables over high heat for 4 minutes.",
+        "Add the ginger, soy sauce and sesame oil.",
+        "Return the tofu to the pan and toss to coat."
+      ]
+    },
+    {
+      "id": "r015",
+      "title": "Classic Beef Lasagne",
+      "description": "Layers of rich beef ragù, béchamel and pasta, baked until bubbling.",
+      "servings": 8,
+      "total_time_minutes": 150,
+      "dietary_attributes": [],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "ground beef",
+          "quantity": 750,
+          "unit": "g"
+        },
+        {
+          "name": "lasagne sheets",
+          "quantity": 12
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 800,
+          "unit": "g"
+        },
+        {
+          "name": "onion",
+          "quantity": 1
+        },
+        {
+          "name": "carrot",
+          "quantity": 1
+        },
+        {
+          "name": "milk",
+          "quantity": 800,
+          "unit": "ml"
+        },
+        {
+          "name": "butter",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "flour",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "parmesan",
+          "quantity": 80,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Cook the onion and carrot, add the beef and brown well.",
+        "Add the tomatoes and simmer gently for 1 hour.",
+        "Make a béchamel with the butter, flour and milk.",
+        "Layer ragù, pasta and béchamel, top with parmesan and bake at 180°C for 40 minutes."
+      ]
+    },
+    {
+      "id": "r016",
+      "title": "Caprese Toast",
+      "description": "Toasted sourdough with mozzarella, tomato and balsamic.",
+      "servings": 1,
+      "total_time_minutes": 10,
+      "dietary_attributes": [
+        "vegetarian"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "sourdough bread",
+          "quantity": 2,
+          "unit": "slices"
+        },
+        {
+          "name": "mozzarella",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "tomato",
+          "quantity": 1
+        },
+        {
+          "name": "fresh basil",
+          "quantity": 4,
+          "unit": "leaves"
+        },
+        {
+          "name": "balsamic glaze",
+          "quantity": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "instructions": [
+        "Toast the bread until golden.",
+        "Top with sliced mozzarella and tomato.",
+        "Finish with basil and a drizzle of balsamic glaze."
+      ]
+    },
+    {
+      "id": "r017",
+      "title": "Mushroom and Spinach Omelette",
+      "description": "A quick, protein-packed breakfast omelette.",
+      "servings": 1,
+      "total_time_minutes": 10,
+      "dietary_attributes": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": 3
+        },
+        {
+          "name": "mushrooms",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "handful"
+        },
+        {
+          "name": "butter",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "name": "cheddar",
+          "quantity": 30,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Fry the sliced mushrooms in butter until golden, then wilt in the spinach.",
+        "Pour in the beaten eggs and cook gently.",
+        "Add the cheddar, fold and serve."
+      ]
+    },
+    {
+      "id": "r018",
+      "title": "Black Bean Burgers",
+      "description": "Smoky homemade burgers with black beans and oats.",
+      "servings": 4,
+      "total_time_minutes": 40,
+      "dietary_attributes": [
+        "vegetarian",
+        "vegan",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "black beans",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "name": "rolled oats",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "red onion",
+          "quantity": 0.5
+        },
+        {
+          "name": "smoked paprika",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "burger buns",
+          "quantity": 4
+        },
+        {
+          "name": "avocado",
+          "quantity": 1
+        },
+        {
+          "name": "lettuce",
+          "quantity": 4,
+          "unit": "leaves"
+        }
+      ],
+      "instructions": [
+        "Mash the beans and mix with oats, grated onion and paprika.",
+        "Shape into four patties and chill for 15 minutes.",
+        "Grill the patties for 5 minutes per side.",
+        "Serve in buns with avocado and lettuce."
+      ]
+    },
+    {
+      "id": "r019",
+      "title": "Prawn and Garlic Linguine",
+      "description": "Juicy prawns tossed with garlic, chilli and cherry tomatoes.",
+      "servings": 2,
+      "total_time_minutes": 20,
+      "dietary_attributes": [
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "linguine",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "raw prawns",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "garlic",
+          "quantity": 3,
+          "unit": "cloves"
+        },
+        {
+          "name": "cherry tomatoes",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "chilli flakes",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "olive oil",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "name": "lemon",
+          "quantity": 1
+        }
+      ],
+      "instructions": [
+        "Cook the linguine until al dente.",
+        "Fry the garlic and chilli in olive oil, then add the prawns and tomatoes.",
+        "Cook until the prawns turn pink.",
+        "Toss with the pasta and a squeeze of lemon."
+      ]
+    },
+    {
+      "id": "r020",
+      "title": "Overnight Oats with Berries",
+      "description": "No-cook oats soaked overnight and topped with fresh berries.",
+      "servings": 1,
+      "total_time_minutes": 5,
+      "dietary_attributes": [
+        "vegetarian",
+        "vegan",
+        "dairy_free"
+      ],
+      "image_url": null,
+      "ingredients": [
+        {
+          "name": "rolled oats",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "name": "almond milk",
+          "quantity": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "chia seeds",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": "mixed berries",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "maple syrup",
+          "quantity": 1,
+          "unit": "tsp"
+        }
+      ],
+      "instructions": [
+        "Mix the oats, chia seeds and almond milk in a jar.",
+        "Refrigerate overnight.",
+        "Top with berries and maple syrup before serving."
+      ]
+    }
+  ]
+}
