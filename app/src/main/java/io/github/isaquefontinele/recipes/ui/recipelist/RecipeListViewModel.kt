@@ -1,11 +1,15 @@
 package io.github.isaquefontinele.recipes.ui.recipelist
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.repository.RecipeRepository
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,19 +25,34 @@ class RecipeListViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(RecipeListUiState())
     val uiState: StateFlow<RecipeListUiState> = _uiState.asStateFlow()
 
+    // Compose state rather than part of uiState: a text field fed by a Flow can drop
+    // characters or move the cursor, because the new value arrives a frame late.
+    var searchText by mutableStateOf("")
+        private set
+
     private var searchJob: Job? = null
 
     init {
         search()
     }
 
+    fun onSearchTextChange(text: String) {
+        searchText = text
+        val trimmed = text.trim()
+        if (trimmed == _uiState.value.query.text) return
+
+        _uiState.update { it.copy(query = it.query.copy(text = trimmed)) }
+        search(debounceMillis = if (trimmed.isEmpty()) 0 else SEARCH_DEBOUNCE_MILLIS)
+    }
+
     fun onRetry() = search()
 
-    private fun search() {
+    private fun search(debounceMillis: Long = 0) {
         searchJob?.cancel()
+        _uiState.update { it.copy(isLoading = true, error = null) }
         val query = _uiState.value.query
         searchJob = viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, error = null) }
+            delay(debounceMillis)
             repository.searchRecipes(query)
                 .onSuccess { recipes ->
                     _uiState.update { it.copy(recipes = recipes, isLoading = false) }
@@ -43,5 +62,9 @@ class RecipeListViewModel @Inject constructor(
                     _uiState.update { it.copy(recipes = emptyList(), isLoading = false, error = error) }
                 }
         }
+    }
+
+    private companion object {
+        const val SEARCH_DEBOUNCE_MILLIS = 300L
     }
 }

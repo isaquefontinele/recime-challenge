@@ -13,6 +13,9 @@ data class RecipeListUiState(
     val isInitialLoading: Boolean
         get() = isLoading && recipes.isEmpty() && error == null
 
+    val isRefreshing: Boolean
+        get() = isLoading && recipes.isNotEmpty()
+
     val isEmpty: Boolean
         get() = !isLoading && error == null && recipes.isEmpty()
 }
