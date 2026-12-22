@@ -253,6 +253,9 @@
           "name": "potatoes",
           "quantity": 800,
           "unit": "g"
+        },
+        {
+          "name": "salt and black pepper"
         }
       ],
       "instructions": [
@@ -349,6 +352,9 @@
           "name": "olive oil",
           "quantity": 2,
           "unit": "tbsp"
+        },
+        {
+          "name": "salt and black pepper"
         }
       ],
       "instructions": [

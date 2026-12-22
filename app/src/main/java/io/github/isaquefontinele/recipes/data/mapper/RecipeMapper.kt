@@ -20,7 +20,7 @@ fun RecipeDto.toDomain(): Recipe = Recipe(
 
 fun IngredientDto.toDomain(): Ingredient = Ingredient(
     name = name.trim(),
-    quantity = quantity,
+    quantity = quantity?.takeIf { it > 0 },
     unit = unit?.trim()?.takeIf { it.isNotEmpty() },
 )
 

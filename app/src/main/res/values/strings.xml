@@ -55,6 +55,7 @@
     <string name="recipe_loading">Loading recipe</string>
     <string name="recipe_error_title">Couldn\'t load this recipe</string>
     <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_to_taste">to taste</string>
     <string name="recipe_instructions">Instructions</string>
     <string name="recipe_vegetarian">Vegetarian</string>
     <string name="recipe_vegan">Vegan</string>

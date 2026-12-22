@@ -30,8 +30,8 @@ class IngredientAmountTest {
     }
 
     @Test
-    fun `missing quantity is left out`() {
-        assertEquals("handful", amount(null, "handful"))
+    fun `no quantity means no amount, even with a unit`() {
         assertNull(amount(null, null))
+        assertNull(amount(null, "g"))
     }
 }

@@ -22,7 +22,10 @@ private fun previewRecipe(
     title = title,
     description = "A simple recipe for any night of the week.",
     servings = servings,
-    ingredients = listOf(Ingredient(name = "olive oil", quantity = 2.0, unit = "tbsp")),
+    ingredients = listOf(
+        Ingredient(name = "olive oil", quantity = 2.0, unit = "tbsp"),
+        Ingredient(name = "salt and black pepper", quantity = null, unit = null),
+    ),
     instructions = listOf("Prepare the ingredients.", "Cook and serve."),
     dietaryAttributes = dietaryAttributes.toSet(),
     totalTimeMinutes = totalTimeMinutes,

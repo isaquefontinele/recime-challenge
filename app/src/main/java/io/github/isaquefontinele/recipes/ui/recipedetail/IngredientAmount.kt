@@ -8,7 +8,7 @@ import kotlin.math.floor
 private val fractions = mapOf(0.25 to "¼", 0.5 to "½", 0.75 to "¾")
 
 internal fun Ingredient.formattedAmount(locale: Locale = Locale.getDefault()): String? =
-    listOfNotNull(quantity?.format(locale), unit).joinToString(" ").ifEmpty { null }
+    quantity?.let { listOfNotNull(it.format(locale), unit).joinToString(" ") }
 
 private fun Double.format(locale: Locale): String {
     val formatter = NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 2 }

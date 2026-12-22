@@ -246,13 +246,11 @@ private fun IngredientsSection(ingredients: List<Ingredient>) {
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.weight(1f),
                 )
-                ingredient.formattedAmount()?.let { amount ->
-                    Text(
-                        text = amount,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                Text(
+                    text = ingredient.formattedAmount() ?: stringResource(R.string.recipe_to_taste),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

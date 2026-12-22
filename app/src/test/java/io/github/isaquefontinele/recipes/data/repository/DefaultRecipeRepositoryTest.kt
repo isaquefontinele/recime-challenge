@@ -2,6 +2,7 @@ package io.github.isaquefontinele.recipes.data.repository
 
 import io.github.isaquefontinele.recipes.data.remote.RecipeApi
 import io.github.isaquefontinele.recipes.data.remote.RecipeNotFoundException
+import io.github.isaquefontinele.recipes.data.remote.dto.IngredientDto
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipeDto
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipesResponseDto
 import io.github.isaquefontinele.recipes.data.remote.dto.SearchRecipesRequest
@@ -19,7 +20,13 @@ class DefaultRecipeRepositoryTest {
 
     private class FakeRecipeApi(var failure: Exception? = null) : RecipeApi {
         var lastRequest: SearchRecipesRequest? = null
-        val recipe = RecipeDto(id = "r1", title = " Soup ", servings = 2, dietaryAttributes = listOf("vegan", "keto"))
+        val recipe = RecipeDto(
+            id = "r1",
+            title = " Soup ",
+            servings = 2,
+            dietaryAttributes = listOf("vegan", "keto"),
+            ingredients = listOf(IngredientDto("carrot", 2.0), IngredientDto("pepper", 0.0), IngredientDto("salt")),
+        )
 
         override suspend fun searchRecipes(request: SearchRecipesRequest): RecipesResponseDto {
             lastRequest = request
@@ -48,6 +55,13 @@ class DefaultRecipeRepositoryTest {
         assertEquals("Soup", recipe.title)
         assertTrue(recipe.isVegetarian)
         assertEquals(1, recipe.dietaryAttributes.size)
+    }
+
+    @Test
+    fun `ingredients without a valid quantity have none`() = runTest {
+        val ingredients = repository.getRecipe("r1").getOrThrow().ingredients
+
+        assertEquals(listOf(2.0, null, null), ingredients.map { it.quantity })
     }
 
     @Test
