@@ -118,7 +118,9 @@ Each step is a small, focused commit.
 - [x] Type-safe navigation and detail screen
 
 **Phase 5: AI search**
-- [ ] Natural-language query interpreter: an AI-backed version and a rule-based fallback
+- [x] Rule-based query interpreter, used as the offline fallback
+- [ ] AI-backed query interpreter
+- [ ] Natural-language search in the search bar
 
 **Phase 6: quality and docs**
 - [ ] ViewModel tests
