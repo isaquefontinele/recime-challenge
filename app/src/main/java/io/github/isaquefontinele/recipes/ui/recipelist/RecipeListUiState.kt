@@ -11,16 +11,20 @@ data class RecipeListUiState(
     val error: RecipeError? = null,
     val smartSearch: SmartSearchUiState? = null,
     val favoriteIds: Set<String> = emptySet(),
+    val showFavoritesOnly: Boolean = false,
 ) {
+    val visibleRecipes: List<Recipe> =
+        if (showFavoritesOnly) recipes.filter { it.id in favoriteIds } else recipes
+
     val isInitialLoading: Boolean
-        get() = isLoading && recipes.isEmpty() && error == null
+        get() = isLoading && visibleRecipes.isEmpty() && error == null
 
     val isRefreshing: Boolean
-        get() = isLoading && recipes.isNotEmpty()
+        get() = isLoading && visibleRecipes.isNotEmpty()
 
     val isEmpty: Boolean
-        get() = !isLoading && error == null && recipes.isEmpty()
+        get() = !isLoading && error == null && visibleRecipes.isEmpty()
 
     val resultCount: Int?
-        get() = recipes.size.takeUnless { isLoading || error != null }
+        get() = visibleRecipes.size.takeUnless { isLoading || error != null }
 }

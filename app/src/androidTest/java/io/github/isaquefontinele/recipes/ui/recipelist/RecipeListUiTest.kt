@@ -32,7 +32,7 @@ import kotlin.time.Duration
 
 /** Runs the real screen, ViewModel and bundled recipes together, without the network. */
 @RunWith(AndroidJUnit4::class)
-class RecipeSearchUiTest {
+class RecipeListUiTest {
 
     @get:Rule
     val compose = createComposeRule()
@@ -107,6 +107,21 @@ class RecipeSearchUiTest {
             compose.onNode(chip(label)).assertIsDisplayed()
         }
         compose.onNodeWithText("Margherita Pizza").assertIsDisplayed()
+    }
+
+    @Test
+    fun savedRecipesCanBeShownOnTheirOwn() {
+        compose.onNodeWithContentDescription("Favourite: Greek Salad").performClick()
+        compose.onNodeWithContentDescription("Show favourites only").performClick()
+
+        waitForTextToDisappear("Creamy Pumpkin Risotto")
+        compose.onNodeWithText("Greek Salad").assertIsDisplayed()
+
+        compose.onNodeWithContentDescription("Favourite: Greek Salad").performClick()
+        waitForText("No favourites yet")
+
+        compose.onNodeWithText("Show all recipes").performClick()
+        waitForText("Creamy Pumpkin Risotto")
     }
 
     private fun waitForText(text: String) =

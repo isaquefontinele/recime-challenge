@@ -278,4 +278,47 @@ class RecipeListViewModelTest {
         assertEquals(setOf("soup"), viewModel.uiState.value.favoriteIds)
         assertTrue(repository.queries.isEmpty())
     }
+
+    @Test
+    fun `showing favourites only works together with the search`() = runTest {
+        favorites.toggle("salad")
+        val viewModel = createViewModel()
+        viewModel.onShowFavoritesOnlyChange(true)
+        advanceUntilIdle()
+        assertEquals(listOf(salad), viewModel.uiState.value.visibleRecipes)
+        assertEquals(1, viewModel.uiState.value.resultCount)
+
+        viewModel.onSearchTextChange("soup")
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.isEmpty)
+
+        viewModel.onShowFavoritesOnlyChange(false)
+        assertEquals(listOf(soup), viewModel.uiState.value.visibleRecipes)
+    }
+
+    @Test
+    fun `removing the last favourite leaves the favourites empty`() = runTest {
+        favorites.toggle("salad")
+        val viewModel = createViewModel()
+        viewModel.onShowFavoritesOnlyChange(true)
+        advanceUntilIdle()
+
+        viewModel.onFavoriteToggle("salad")
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.isEmpty)
+    }
+
+    @Test
+    fun `smart search looks at every recipe again`() = runTest {
+        interpreter.answer = RecipeQuery(text = "soup")
+        val viewModel = createViewModel()
+        viewModel.onShowFavoritesOnlyChange(true)
+
+        viewModel.onSmartSearchSubmit("a warm soup")
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.showFavoritesOnly)
+        assertEquals(listOf(soup), viewModel.uiState.value.visibleRecipes)
+    }
 }

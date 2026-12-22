@@ -1,6 +1,7 @@
 package io.github.isaquefontinele.recipes.ui.recipelist
 
 import android.content.res.Configuration
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -79,6 +81,7 @@ fun RecipeListRoute(
         onSmartSearchSubmit = viewModel::onSmartSearchSubmit,
         onSmartSearchDismiss = viewModel::onSmartSearchDismiss,
         onFavoriteToggle = viewModel::onFavoriteToggle,
+        onShowFavoritesOnlyChange = viewModel::onShowFavoritesOnlyChange,
         onRecipeClick = onRecipeClick,
     )
 }
@@ -95,12 +98,18 @@ fun RecipeListScreen(
     onSmartSearchSubmit: (String) -> Unit,
     onSmartSearchDismiss: () -> Unit,
     onFavoriteToggle: (String) -> Unit,
+    onShowFavoritesOnlyChange: (Boolean) -> Unit,
     onRecipeClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Keyed by the results: a new search starts at the top, a rotation keeps the position.
-    val gridState = rememberSaveable(uiState.recipes, saver = LazyGridState.Saver) { LazyGridState() }
+    // A new search starts at the top. A rotation, or removing a favourite, keeps the position.
+    val gridState = rememberSaveable(
+        uiState.recipes,
+        uiState.showFavoritesOnly,
+        saver = LazyGridState.Saver,
+    ) { LazyGridState() }
     var isFilterSheetOpen by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = uiState.showFavoritesOnly) { onShowFavoritesOnlyChange(false) }
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -111,6 +120,8 @@ fun RecipeListScreen(
                 query = uiState.query,
                 onFiltersChange = onFiltersChange,
                 onFiltersClick = { isFilterSheetOpen = true },
+                showFavoritesOnly = uiState.showFavoritesOnly,
+                onShowFavoritesOnlyChange = onShowFavoritesOnlyChange,
                 isRefreshing = uiState.isRefreshing,
                 isContentUnderneath = gridState.canScrollBackward,
             )
@@ -125,13 +136,18 @@ fun RecipeListScreen(
                 onRetry = onRetry,
                 modifier = Modifier.padding(innerPadding),
             )
+            uiState.isEmpty && uiState.showFavoritesOnly -> FavoritesEmptyState(
+                hasFavorites = uiState.favoriteIds.isNotEmpty(),
+                onShowAll = { onShowFavoritesOnlyChange(false) },
+                modifier = Modifier.padding(innerPadding),
+            )
             uiState.isEmpty -> EmptyState(
                 query = uiState.query,
                 onResetFilters = { onFiltersChange(uiState.query.withoutFilters()) },
                 modifier = Modifier.padding(innerPadding),
             )
             else -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
-                items(items = uiState.recipes, key = { it.id }) { recipe ->
+                items(items = uiState.visibleRecipes, key = { it.id }) { recipe ->
                     RecipeCard(
                         recipe = recipe,
                         isFavorite = recipe.id in uiState.favoriteIds,
@@ -169,6 +185,8 @@ private fun RecipeListTopBar(
     query: RecipeQuery,
     onFiltersChange: (RecipeQuery) -> Unit,
     onFiltersClick: () -> Unit,
+    showFavoritesOnly: Boolean,
+    onShowFavoritesOnlyChange: (Boolean) -> Unit,
     isRefreshing: Boolean,
     isContentUnderneath: Boolean,
 ) {
@@ -189,8 +207,15 @@ private fun RecipeListTopBar(
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.app_name),
+                        text = stringResource(if (showFavoritesOnly) R.string.favorites_title else R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium,
+                    )
+                },
+                actions = {
+                    FavoritesOnlyButton(
+                        checked = showFavoritesOnly,
+                        onCheckedChange = onShowFavoritesOnlyChange,
+                        modifier = Modifier.padding(end = 4.dp),
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -224,6 +249,20 @@ private fun RecipeListTopBar(
                 trackColor = Color.Transparent,
             )
         }
+    }
+}
+
+@Composable
+private fun FavoritesOnlyButton(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    IconToggleButton(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier) {
+        Icon(
+            painter = painterResource(if (checked) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+            contentDescription = stringResource(R.string.favorites_show_only),
+        )
     }
 }
 
@@ -276,6 +315,24 @@ private fun EmptyState(
         modifier = modifier,
         actionLabel = if (hasFilters) stringResource(R.string.filters_reset) else null,
         onAction = onResetFilters,
+    )
+}
+
+@Composable
+private fun FavoritesEmptyState(
+    hasFavorites: Boolean,
+    onShowAll: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    MessageState(
+        icon = R.drawable.ic_bookmark_border,
+        title = stringResource(if (hasFavorites) R.string.recipes_empty_title else R.string.favorites_empty_title),
+        message = stringResource(
+            if (hasFavorites) R.string.favorites_no_match_message else R.string.favorites_empty_message,
+        ),
+        modifier = modifier,
+        actionLabel = stringResource(R.string.favorites_show_all),
+        onAction = onShowAll,
     )
 }
 
@@ -371,6 +428,14 @@ private fun RecipeListEmptyPreview() {
     RecipeListPreview(RecipeListUiState(query = RecipeQuery(text = "sushi"), isLoading = false))
 }
 
+@Preview(name = "No favourites")
+@Composable
+private fun RecipeListNoFavoritesPreview() {
+    RecipeListPreview(
+        RecipeListUiState(recipes = previewRecipes, isLoading = false, showFavoritesOnly = true),
+    )
+}
+
 @Preview(name = "Error")
 @Composable
 private fun RecipeListErrorPreview() {
@@ -392,6 +457,7 @@ private fun RecipeListPreview(uiState: RecipeListUiState) {
             onSmartSearchSubmit = {},
             onSmartSearchDismiss = {},
             onFavoriteToggle = {},
+            onShowFavoritesOnlyChange = {},
             onRecipeClick = {},
         )
     }

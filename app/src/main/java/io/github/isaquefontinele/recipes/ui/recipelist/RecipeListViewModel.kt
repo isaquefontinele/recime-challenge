@@ -70,6 +70,10 @@ class RecipeListViewModel @Inject constructor(
         viewModelScope.launch { favoritesRepository.toggle(recipeId) }
     }
 
+    fun onShowFavoritesOnlyChange(showFavoritesOnly: Boolean) {
+        _uiState.update { it.copy(showFavoritesOnly = showFavoritesOnly) }
+    }
+
     fun onSmartSearchOpen() {
         _uiState.update { it.copy(smartSearch = SmartSearchUiState()) }
     }
@@ -91,7 +95,7 @@ class RecipeListViewModel @Inject constructor(
                 _uiState.update { it.copy(smartSearch = SmartSearchUiState(notUnderstood = trimmed)) }
             } else {
                 searchText = query.text
-                _uiState.update { it.copy(query = query, smartSearch = null) }
+                _uiState.update { it.copy(query = query, smartSearch = null, showFavoritesOnly = false) }
                 search()
             }
         }
