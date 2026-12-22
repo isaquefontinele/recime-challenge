@@ -25,6 +25,7 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
 | Dependency injection | Hilt |
 | Navigation | Navigation Compose, type-safe routes |
 | Images | Coil |
+| Local storage | DataStore |
 | Serialization | kotlinx.serialization |
 | AI | Claude Opus 5.6 through the Anthropic Java SDK |
 | Async | Coroutines and Flow |
@@ -83,7 +84,7 @@ app/src/main/java/.../recipes
 │   ├── ai/        Claude query interpreter, with a fallback to the rules
 │   ├── remote/    RecipeApi (the API boundary), AssetRecipeApi, DTOs
 │   ├── mapper/    DTO ↔ domain conversions
-│   └── repository/DefaultRecipeRepository
+│   └── repository/Recipes from the API, favourites from the device
 ├── di/            Hilt modules
 └── ui/            Compose theme, shared components, navigation, recipe list and detail screens
 ```
@@ -97,6 +98,7 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 - **`RecipeApi`** is the boundary a real HTTP client (Retrofit or Ktor) would implement. `searchRecipes(SearchRecipesRequest)` accepts the same optional parameters a backend endpoint would take.
 - **`AssetRecipeApi`** plays the server. It reads `assets/recipes.json` off the main thread, adds a small simulated latency so loading states are visible, and applies the search filters.
 - **`DefaultRecipeRepository`** returns `Result` and maps failures to a sealed `RecipeError` (`NotFound`, `Unavailable`, `InvalidData`, `Unknown`). Coroutine cancellation is rethrown, never reported as an error.
+- **`LocalFavoritesRepository`** keeps the ids of favourite recipes in DataStore. The recipes themselves always come from the API.
 
 ## Image credits
 
