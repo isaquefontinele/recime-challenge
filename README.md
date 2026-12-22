@@ -2,7 +2,7 @@
 
 A native Android app, written in Kotlin with Jetpack Compose, for browsing and searching a collection of cooking recipes. The recipes come from a bundled JSON file, but the code is structured as if they came from a real API.
 
-> **Status:** work in progress. The data layer and search are done; the UI is next. See [Roadmap](#roadmap).
+> **Status:** work in progress. The data layer and the recipe list are done; the search UI is next. See [Roadmap](#roadmap).
 
 ## Goals
 
@@ -63,7 +63,7 @@ app/src/main/java/.../recipes
 │   ├── mapper/    DTO ↔ domain conversions
 │   └── repository/DefaultRecipeRepository
 ├── di/            Hilt modules
-└── ui/            Compose theme (screens coming next)
+└── ui/            Compose theme, shared components and the recipe list screen
 ```
 
 Data flows in one direction:
@@ -94,9 +94,9 @@ Each step is a small, focused commit.
 - [x] Search endpoint with optional filters, with tests
 
 **Phase 2: recipe list**
-- [ ] List ViewModel and UI state
-- [ ] Adaptive recipe grid with previews
-- [ ] Loading, empty and error states
+- [x] List ViewModel and UI state
+- [x] Adaptive recipe grid with previews
+- [x] Loading, empty and error states
 
 **Phase 3: search**
 - [ ] Search bar with debounce
