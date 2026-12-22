@@ -24,11 +24,19 @@ class RecipeQueryTest {
     }
 
     @Test
+    fun `toggling a dietary attribute adds and removes it`() {
+        val vegan = RecipeQuery().toggling(DietaryAttribute.VEGAN)
+        assertEquals(setOf(DietaryAttribute.VEGAN), vegan.dietaryAttributes)
+        assertEquals(1, vegan.activeFilterCount)
+
+        assertEquals(RecipeQuery(), vegan.toggling(DietaryAttribute.VEGAN))
+    }
+
+    @Test
     fun `resetting the filters keeps the search text`() {
         val query = RecipeQuery(
             text = "soup",
-            vegetarianOnly = true,
-            veganOnly = true,
+            dietaryAttributes = setOf(DietaryAttribute.VEGAN, DietaryAttribute.GLUTEN_FREE),
             servings = 1..2,
             includedIngredients = setOf("tomato"),
             excludedIngredients = setOf("onion"),

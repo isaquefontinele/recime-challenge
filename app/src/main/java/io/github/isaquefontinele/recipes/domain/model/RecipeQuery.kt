@@ -2,8 +2,7 @@ package io.github.isaquefontinele.recipes.domain.model
 
 data class RecipeQuery(
     val text: String = "",
-    val vegetarianOnly: Boolean = false,
-    val veganOnly: Boolean = false,
+    val dietaryAttributes: Set<DietaryAttribute> = emptySet(),
     val servings: IntRange? = null,
     val includedIngredients: Set<String> = emptySet(),
     val excludedIngredients: Set<String> = emptySet(),
@@ -11,16 +10,22 @@ data class RecipeQuery(
 ) {
     val activeFilterCount: Int
         get() = listOf(
-            vegetarianOnly,
-            veganOnly,
             servings != null,
             instructionsText.isNotBlank(),
-        ).count { it } + includedIngredients.size + excludedIngredients.size
+        ).count { it } + dietaryAttributes.size + includedIngredients.size + excludedIngredients.size
 
     val isEmpty: Boolean
         get() = text.isBlank() && activeFilterCount == 0
 
     fun withoutFilters(): RecipeQuery = RecipeQuery(text = text)
+
+    fun toggling(attribute: DietaryAttribute): RecipeQuery = copy(
+        dietaryAttributes = if (attribute in dietaryAttributes) {
+            dietaryAttributes - attribute
+        } else {
+            dietaryAttributes + attribute
+        },
+    )
 
     fun including(ingredients: List<String>): RecipeQuery {
         val names = ingredients.toIngredientNames()

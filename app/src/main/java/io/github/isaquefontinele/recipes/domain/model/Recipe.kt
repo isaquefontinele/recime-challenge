@@ -17,4 +17,11 @@ data class Recipe(
 
     val isVegan: Boolean
         get() = DietaryAttribute.VEGAN in dietaryAttributes
+
+    fun isSuitableFor(attribute: DietaryAttribute): Boolean = when (attribute) {
+        DietaryAttribute.VEGETARIAN -> isVegetarian
+        DietaryAttribute.VEGAN -> isVegan
+        DietaryAttribute.GLUTEN_FREE -> attribute in dietaryAttributes
+        DietaryAttribute.DAIRY_FREE -> attribute in dietaryAttributes || isVegan
+    }
 }

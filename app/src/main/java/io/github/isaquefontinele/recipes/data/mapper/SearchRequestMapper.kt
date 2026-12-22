@@ -5,8 +5,7 @@ import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 
 fun RecipeQuery.toRequest(): SearchRecipesRequest = SearchRecipesRequest(
     query = text.trim().ifEmpty { null },
-    vegetarian = if (vegetarianOnly) true else null,
-    vegan = if (veganOnly) true else null,
+    dietaryAttributes = dietaryAttributes.sorted().map { it.apiName },
     minServings = servings?.first,
     maxServings = servings?.last,
     includeIngredients = includedIngredients.toList(),
@@ -16,8 +15,7 @@ fun RecipeQuery.toRequest(): SearchRecipesRequest = SearchRecipesRequest(
 
 fun SearchRecipesRequest.toQuery(): RecipeQuery = RecipeQuery(
     text = query.orEmpty(),
-    vegetarianOnly = vegetarian == true,
-    veganOnly = vegan == true,
+    dietaryAttributes = dietaryAttributes.mapNotNullTo(mutableSetOf()) { it.toDietaryAttribute() },
     servings = if (minServings == null && maxServings == null) {
         null
     } else {

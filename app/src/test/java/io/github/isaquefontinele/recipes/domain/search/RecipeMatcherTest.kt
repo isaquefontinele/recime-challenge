@@ -1,5 +1,7 @@
 package io.github.isaquefontinele.recipes.domain.search
 
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute.DAIRY_FREE
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute.GLUTEN_FREE
 import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute.VEGAN
 import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute.VEGETARIAN
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
@@ -64,13 +66,26 @@ class RecipeMatcherTest {
 
     @Test
     fun `vegetarian filter keeps vegetarian and vegan recipes`() {
-        assertEquals(listOf(risotto, curry), all.filterBy(RecipeQuery(vegetarianOnly = true)))
+        assertEquals(listOf(risotto, curry), all.filterBy(RecipeQuery(dietaryAttributes = setOf(VEGETARIAN))))
     }
 
     @Test
     fun `vegan filter leaves out vegetarian recipes`() {
-        assertEquals(listOf(curry), all.filterBy(RecipeQuery(veganOnly = true)))
-        assertEquals(listOf(curry), all.filterBy(RecipeQuery(vegetarianOnly = true, veganOnly = true)))
+        assertEquals(listOf(curry), all.filterBy(RecipeQuery(dietaryAttributes = setOf(VEGAN))))
+        assertEquals(listOf(curry), all.filterBy(RecipeQuery(dietaryAttributes = setOf(VEGETARIAN, VEGAN))))
+    }
+
+    @Test
+    fun `dairy free filter keeps vegan recipes`() {
+        val salsa = recipe(id = "salsa", dietaryAttributes = setOf(DAIRY_FREE))
+        assertEquals(listOf(curry, salsa), (all + salsa).filterBy(RecipeQuery(dietaryAttributes = setOf(DAIRY_FREE))))
+    }
+
+    @Test
+    fun `dietary filters must all be met`() {
+        val salad = recipe(id = "salad", dietaryAttributes = setOf(VEGETARIAN, GLUTEN_FREE))
+        val query = RecipeQuery(dietaryAttributes = setOf(VEGETARIAN, GLUTEN_FREE))
+        assertEquals(listOf(salad), (all + salad).filterBy(query))
     }
 
     @Test
@@ -103,7 +118,7 @@ class RecipeMatcherTest {
     @Test
     fun `filters combine with AND`() {
         val query = RecipeQuery(
-            vegetarianOnly = true,
+            dietaryAttributes = setOf(VEGETARIAN),
             servings = 4..4,
             excludedIngredients = setOf("tomato"),
             instructionsText = "oven",
@@ -115,8 +130,7 @@ class RecipeMatcherTest {
     fun `active filter count counts each ingredient and ignores free text`() {
         assertEquals(0, RecipeQuery(text = "pasta").activeFilterCount)
         val query = RecipeQuery(
-            vegetarianOnly = true,
-            veganOnly = true,
+            dietaryAttributes = setOf(VEGETARIAN, VEGAN),
             servings = 2..4,
             includedIngredients = setOf("tomato", "basil"),
             excludedIngredients = setOf("mushroom"),

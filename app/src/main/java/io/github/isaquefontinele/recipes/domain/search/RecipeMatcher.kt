@@ -9,8 +9,7 @@ fun List<Recipe>.filterBy(query: RecipeQuery): List<Recipe> =
 
 fun Recipe.matches(query: RecipeQuery): Boolean =
     matchesText(query.text) &&
-        (!query.vegetarianOnly || isVegetarian) &&
-        (!query.veganOnly || isVegan) &&
+        query.dietaryAttributes.all { isSuitableFor(it) } &&
         (query.servings == null || servings in query.servings) &&
         query.includedIngredients.all { hasIngredient(it) } &&
         query.excludedIngredients.none { hasIngredient(it) } &&

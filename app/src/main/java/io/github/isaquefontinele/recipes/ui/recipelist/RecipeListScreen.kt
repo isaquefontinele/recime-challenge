@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.isaquefontinele.recipes.R
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.ui.components.MessageState
@@ -324,7 +325,10 @@ private fun RecipeListRefreshingPreview() {
 private fun RecipeListActiveFiltersPreview() {
     RecipeListPreview(
         RecipeListUiState(
-            query = RecipeQuery(vegetarianOnly = true, excludedIngredients = setOf("mushrooms")),
+            query = RecipeQuery(
+                dietaryAttributes = setOf(DietaryAttribute.VEGETARIAN),
+                excludedIngredients = setOf("mushrooms"),
+            ),
             recipes = previewRecipes.filter { it.isVegetarian },
             isLoading = false,
         ),

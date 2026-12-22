@@ -55,6 +55,7 @@ import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.ui.components.IconLabel
 import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
+import io.github.isaquefontinele.recipes.ui.components.label
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
@@ -219,14 +220,6 @@ private fun DietaryAttributes(attributes: Set<DietaryAttribute>) {
         }
     }
 }
-
-private val DietaryAttribute.label: Int
-    get() = when (this) {
-        DietaryAttribute.VEGETARIAN -> R.string.recipe_vegetarian
-        DietaryAttribute.VEGAN -> R.string.recipe_vegan
-        DietaryAttribute.GLUTEN_FREE -> R.string.recipe_gluten_free
-        DietaryAttribute.DAIRY_FREE -> R.string.recipe_dairy_free
-    }
 
 @Composable
 private fun IngredientsSection(ingredients: List<Ingredient>) {

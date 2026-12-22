@@ -19,7 +19,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.isaquefontinele.recipes.R
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
+import io.github.isaquefontinele.recipes.ui.components.label
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
 @Composable
@@ -58,11 +60,8 @@ private class ActiveFilter(
 )
 
 private fun RecipeQuery.activeFilters(): List<ActiveFilter> = buildList {
-    if (vegetarianOnly) {
-        add(ActiveFilter("vegetarian", copy(vegetarianOnly = false)) { stringResource(R.string.filter_vegetarian) })
-    }
-    if (veganOnly) {
-        add(ActiveFilter("vegan", copy(veganOnly = false)) { stringResource(R.string.filter_vegan) })
+    dietaryAttributes.sorted().forEach { attribute ->
+        add(ActiveFilter("diet:$attribute", toggling(attribute)) { stringResource(attribute.label) })
     }
     servings?.let { range ->
         add(ActiveFilter("servings", copy(servings = null)) { servingsLabel(range) })
@@ -108,7 +107,7 @@ private fun ActiveFilterChipsPreview() {
         Surface {
             ActiveFilterChips(
                 query = RecipeQuery(
-                    vegetarianOnly = true,
+                    dietaryAttributes = setOf(DietaryAttribute.VEGETARIAN),
                     servings = 3..4,
                     includedIngredients = setOf("tomato"),
                     excludedIngredients = setOf("mushrooms"),

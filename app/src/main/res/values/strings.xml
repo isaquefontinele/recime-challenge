@@ -15,10 +15,7 @@
         <item quantity="one">Show %1$d recipe</item>
         <item quantity="other">Show %1$d recipes</item>
     </plurals>
-    <string name="filter_vegetarian">Vegetarian</string>
-    <string name="filter_vegetarian_hint">Includes vegan recipes</string>
-    <string name="filter_vegan">Vegan</string>
-    <string name="filter_vegan_hint">No animal products</string>
+    <string name="filter_diet">Diet</string>
     <string name="filter_servings">Servings</string>
     <string name="filter_servings_any">Any</string>
     <string name="filter_servings_1_2">1–2</string>

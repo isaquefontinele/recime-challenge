@@ -2,6 +2,7 @@
 
 package io.github.isaquefontinele.recipes.ui.recipelist
 
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.testing.FakeRecipeRepository
@@ -193,7 +194,7 @@ class RecipeListViewModelTest {
     @Test
     fun `resetting the filters restores the results without waiting`() = runTest {
         val viewModel = RecipeListViewModel(repository)
-        viewModel.onFiltersChange(RecipeQuery(veganOnly = true, instructionsText = "oven"))
+        viewModel.onFiltersChange(RecipeQuery(dietaryAttributes = setOf(DietaryAttribute.VEGAN), instructionsText = "oven"))
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isEmpty)
 

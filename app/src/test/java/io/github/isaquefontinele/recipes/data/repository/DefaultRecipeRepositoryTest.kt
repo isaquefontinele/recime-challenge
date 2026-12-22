@@ -6,6 +6,7 @@ import io.github.isaquefontinele.recipes.data.remote.dto.IngredientDto
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipeDto
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipesResponseDto
 import io.github.isaquefontinele.recipes.data.remote.dto.SearchRecipesRequest
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import kotlinx.coroutines.CancellationException
@@ -45,10 +46,20 @@ class DefaultRecipeRepositoryTest {
 
     @Test
     fun `search maps the query to a request and the response to domain models`() = runTest {
-        val result = repository.searchRecipes(RecipeQuery(text = " soup ", vegetarianOnly = true, servings = 2..4))
+        val query = RecipeQuery(
+            text = " soup ",
+            dietaryAttributes = setOf(DietaryAttribute.VEGETARIAN, DietaryAttribute.GLUTEN_FREE),
+            servings = 2..4,
+        )
+        val result = repository.searchRecipes(query)
 
         assertEquals(
-            SearchRecipesRequest(query = "soup", vegetarian = true, minServings = 2, maxServings = 4),
+            SearchRecipesRequest(
+                query = "soup",
+                dietaryAttributes = listOf("vegetarian", "gluten_free"),
+                minServings = 2,
+                maxServings = 4,
+            ),
             api.lastRequest,
         )
         val recipe = result.getOrThrow().single()

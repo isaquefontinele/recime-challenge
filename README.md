@@ -8,7 +8,7 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
 
 - Browse recipes in a clean grid and open a recipe to see its details.
 - Search with optional filters:
-  - vegetarian or vegan
+  - diet: vegetarian, vegan, gluten free and dairy free
   - number of servings
   - ingredients to include or exclude
   - text in the cooking instructions
@@ -109,7 +109,7 @@ Each step is a small, focused commit.
 
 **Phase 3: search**
 - [x] Search bar with debounce
-- [x] Filter bottom sheet: vegetarian, vegan and servings
+- [x] Filter bottom sheet: diet and servings
 - [x] Include and exclude ingredients, instruction search
 - [x] Reset all filters
 - [x] Active filter chips

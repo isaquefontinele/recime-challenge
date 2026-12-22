@@ -46,16 +46,26 @@ class RecipeSearchTest {
 
     @Test
     fun `vegetarian filter returns only vegetarian and vegan recipes`() {
-        val ids = search(SearchRecipesRequest(vegetarian = true))
+        val ids = search(SearchRecipesRequest(dietaryAttributes = listOf("vegetarian")))
         assertEquals(14, ids.size)
         response.recipes.filter { it.id in ids }.forEach { assertTrue(it.toDomain().isVegetarian) }
     }
 
     @Test
     fun `vegan filter returns only vegan recipes`() {
-        val ids = search(SearchRecipesRequest(vegan = true))
+        val ids = search(SearchRecipesRequest(dietaryAttributes = listOf("vegan")))
         assertEquals(6, ids.size)
         response.recipes.filter { it.id in ids }.forEach { assertTrue(it.toDomain().isVegan) }
+    }
+
+    @Test
+    fun `gluten free and dairy free filters combine`() {
+        assertEquals(9, search(SearchRecipesRequest(dietaryAttributes = listOf("gluten_free"))).size)
+        assertEquals(11, search(SearchRecipesRequest(dietaryAttributes = listOf("dairy_free"))).size)
+
+        val both = response.search(SearchRecipesRequest(dietaryAttributes = listOf("gluten_free", "dairy_free"))).recipes
+        assertTrue(both.isNotEmpty())
+        assertTrue(both.all { it.dietaryAttributes.containsAll(listOf("gluten_free", "dairy_free")) })
     }
 
     @Test

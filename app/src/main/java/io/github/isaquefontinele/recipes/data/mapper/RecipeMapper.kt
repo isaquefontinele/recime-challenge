@@ -2,7 +2,6 @@ package io.github.isaquefontinele.recipes.data.mapper
 
 import io.github.isaquefontinele.recipes.data.remote.dto.IngredientDto
 import io.github.isaquefontinele.recipes.data.remote.dto.RecipeDto
-import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.Ingredient
 import io.github.isaquefontinele.recipes.domain.model.Recipe
 
@@ -23,11 +22,3 @@ fun IngredientDto.toDomain(): Ingredient = Ingredient(
     quantity = quantity?.takeIf { it > 0 },
     unit = unit?.trim()?.takeIf { it.isNotEmpty() },
 )
-
-private fun String.toDietaryAttribute(): DietaryAttribute? = when (trim().lowercase()) {
-    "vegetarian" -> DietaryAttribute.VEGETARIAN
-    "vegan" -> DietaryAttribute.VEGAN
-    "gluten_free" -> DietaryAttribute.GLUTEN_FREE
-    "dairy_free" -> DietaryAttribute.DAIRY_FREE
-    else -> null
-}
