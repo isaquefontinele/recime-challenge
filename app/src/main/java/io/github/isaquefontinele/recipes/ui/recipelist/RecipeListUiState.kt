@@ -18,4 +18,7 @@ data class RecipeListUiState(
 
     val isEmpty: Boolean
         get() = !isLoading && error == null && recipes.isEmpty()
+
+    val resultCount: Int?
+        get() = recipes.size.takeUnless { isLoading || error != null }
 }

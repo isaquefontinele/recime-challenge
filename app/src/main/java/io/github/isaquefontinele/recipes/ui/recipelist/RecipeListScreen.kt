@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -23,7 +24,11 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -32,11 +37,15 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -59,6 +68,7 @@ fun RecipeListRoute(viewModel: RecipeListViewModel = hiltViewModel()) {
         uiState = uiState,
         searchText = viewModel.searchText,
         onSearchTextChange = viewModel::onSearchTextChange,
+        onFiltersChange = viewModel::onFiltersChange,
         onRetry = viewModel::onRetry,
     )
 }
@@ -69,17 +79,21 @@ fun RecipeListScreen(
     uiState: RecipeListUiState,
     searchText: String,
     onSearchTextChange: (String) -> Unit,
+    onFiltersChange: (RecipeQuery) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Keyed by the results: a new search starts at the top, a rotation keeps the position.
     val gridState = rememberSaveable(uiState.recipes, saver = LazyGridState.Saver) { LazyGridState() }
+    var isFilterSheetOpen by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         modifier = modifier,
         topBar = {
             RecipeListTopBar(
                 searchText = searchText,
                 onSearchTextChange = onSearchTextChange,
+                activeFilterCount = uiState.query.activeFilterCount,
+                onFiltersClick = { isFilterSheetOpen = true },
                 isRefreshing = uiState.isRefreshing,
                 isContentUnderneath = gridState.canScrollBackward,
             )
@@ -94,7 +108,7 @@ fun RecipeListScreen(
                 modifier = Modifier.padding(innerPadding),
             )
             uiState.isEmpty -> EmptyState(
-                searchText = uiState.query.text,
+                query = uiState.query,
                 modifier = Modifier.padding(innerPadding),
             )
             else -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
@@ -104,6 +118,14 @@ fun RecipeListScreen(
             }
         }
     }
+    if (isFilterSheetOpen) {
+        RecipeFilterSheet(
+            query = uiState.query,
+            resultCount = uiState.resultCount,
+            onQueryChange = onFiltersChange,
+            onDismiss = { isFilterSheetOpen = false },
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,6 +133,8 @@ fun RecipeListScreen(
 private fun RecipeListTopBar(
     searchText: String,
     onSearchTextChange: (String) -> Unit,
+    activeFilterCount: Int,
+    onFiltersClick: () -> Unit,
     isRefreshing: Boolean,
     isContentUnderneath: Boolean,
 ) {
@@ -137,11 +161,18 @@ private fun RecipeListTopBar(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
-            RecipeSearchField(
-                text = searchText,
-                onTextChange = onSearchTextChange,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-            )
+            Row(
+                modifier = Modifier.padding(start = 16.dp, end = 8.dp, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RecipeSearchField(
+                    text = searchText,
+                    onTextChange = onSearchTextChange,
+                    modifier = Modifier.weight(1f),
+                )
+                FilterButton(activeFilterCount = activeFilterCount, onClick = onFiltersClick)
+            }
         }
         if (isRefreshing) {
             LinearProgressIndicator(
@@ -155,14 +186,45 @@ private fun RecipeListTopBar(
 }
 
 @Composable
-private fun EmptyState(searchText: String, modifier: Modifier = Modifier) {
+private fun FilterButton(activeFilterCount: Int, onClick: () -> Unit) {
+    val focusManager = LocalFocusManager.current
+    val description = if (activeFilterCount == 0) {
+        stringResource(R.string.filters_title)
+    } else {
+        stringResource(R.string.filters_active, activeFilterCount)
+    }
+    IconButton(
+        onClick = {
+            focusManager.clearFocus()
+            onClick()
+        },
+    ) {
+        BadgedBox(
+            badge = {
+                if (activeFilterCount > 0) {
+                    Badge(containerColor = MaterialTheme.colorScheme.primary) {
+                        Text(
+                            text = activeFilterCount.toString(),
+                            modifier = Modifier.clearAndSetSemantics {},
+                        )
+                    }
+                }
+            },
+        ) {
+            Icon(painter = painterResource(R.drawable.ic_tune), contentDescription = description)
+        }
+    }
+}
+
+@Composable
+private fun EmptyState(query: RecipeQuery, modifier: Modifier = Modifier) {
     MessageState(
         icon = R.drawable.ic_restaurant,
         title = stringResource(R.string.recipes_empty_title),
-        message = if (searchText.isEmpty()) {
-            stringResource(R.string.recipes_empty_message)
-        } else {
-            stringResource(R.string.recipes_empty_search_message, searchText)
+        message = when {
+            query.activeFilterCount > 0 -> stringResource(R.string.recipes_empty_filters_message)
+            query.text.isNotEmpty() -> stringResource(R.string.recipes_empty_search_message, query.text)
+            else -> stringResource(R.string.recipes_empty_message)
         },
         modifier = modifier,
     )
@@ -275,6 +337,7 @@ private fun RecipeListPreview(uiState: RecipeListUiState) {
             uiState = uiState,
             searchText = uiState.query.text,
             onSearchTextChange = {},
+            onFiltersChange = {},
             onRetry = {},
         )
     }

@@ -146,4 +146,31 @@ class RecipeListViewModelTest {
         assertEquals(listOf(salad), viewModel.uiState.value.recipes)
         assertFalse(viewModel.uiState.value.isLoading)
     }
+
+    @Test
+    fun `filters apply without waiting and keep the search text`() = runTest {
+        val viewModel = RecipeListViewModel(repository)
+        advanceUntilIdle()
+        repository.queries.clear()
+
+        viewModel.onSearchTextChange("soup")
+        viewModel.onFiltersChange(viewModel.uiState.value.query.copy(servings = 1..2))
+        runCurrent()
+
+        assertEquals(listOf(RecipeQuery(text = "soup", servings = 1..2)), repository.queries)
+    }
+
+    @Test
+    fun `result count is only known once the search finishes`() = runTest {
+        val viewModel = RecipeListViewModel(repository)
+        assertNull(viewModel.uiState.value.resultCount)
+
+        advanceUntilIdle()
+        assertEquals(2, viewModel.uiState.value.resultCount)
+
+        repository.failure = RecipeError.Unavailable(IOException())
+        viewModel.onRetry()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.resultCount)
+    }
 }

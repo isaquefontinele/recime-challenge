@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
+import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.domain.repository.RecipeRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -43,6 +44,13 @@ class RecipeListViewModel @Inject constructor(
 
         _uiState.update { it.copy(query = it.query.copy(text = trimmed)) }
         search(debounceMillis = if (trimmed.isEmpty()) 0 else SEARCH_DEBOUNCE_MILLIS)
+    }
+
+    fun onFiltersChange(query: RecipeQuery) {
+        if (query == _uiState.value.query) return
+
+        _uiState.update { it.copy(query = query) }
+        search()
     }
 
     fun onRetry() = search()
