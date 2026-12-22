@@ -2,6 +2,7 @@ package io.github.isaquefontinele.recipes.ui.recipelist
 
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,6 +48,7 @@ fun RecipeCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
+        border = recipeCardBorder(),
     ) {
         Box {
             RecipeImage(
@@ -79,6 +81,9 @@ fun RecipeCard(
         }
     }
 }
+
+@Composable
+internal fun recipeCardBorder() = BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
 
 @Composable
 private fun RecipeMetadata(recipe: Recipe) {

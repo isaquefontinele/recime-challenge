@@ -42,6 +42,7 @@ fun RecipeCardSkeleton(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
+        border = recipeCardBorder(),
     ) {
         Column(modifier = Modifier.graphicsLayer { this.alpha = alpha() }) {
             Box(
