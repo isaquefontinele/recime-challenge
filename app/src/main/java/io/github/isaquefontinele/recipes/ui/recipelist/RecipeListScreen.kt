@@ -75,6 +75,9 @@ fun RecipeListRoute(
         onSearchTextChange = viewModel::onSearchTextChange,
         onFiltersChange = viewModel::onFiltersChange,
         onRetry = viewModel::onRetry,
+        onSmartSearchOpen = viewModel::onSmartSearchOpen,
+        onSmartSearchSubmit = viewModel::onSmartSearchSubmit,
+        onSmartSearchDismiss = viewModel::onSmartSearchDismiss,
         onRecipeClick = onRecipeClick,
     )
 }
@@ -87,6 +90,9 @@ fun RecipeListScreen(
     onSearchTextChange: (String) -> Unit,
     onFiltersChange: (RecipeQuery) -> Unit,
     onRetry: () -> Unit,
+    onSmartSearchOpen: () -> Unit,
+    onSmartSearchSubmit: (String) -> Unit,
+    onSmartSearchDismiss: () -> Unit,
     onRecipeClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -99,6 +105,7 @@ fun RecipeListScreen(
             RecipeListTopBar(
                 searchText = searchText,
                 onSearchTextChange = onSearchTextChange,
+                onSmartSearchClick = onSmartSearchOpen,
                 query = uiState.query,
                 onFiltersChange = onFiltersChange,
                 onFiltersClick = { isFilterSheetOpen = true },
@@ -136,6 +143,14 @@ fun RecipeListScreen(
             onDismiss = { isFilterSheetOpen = false },
         )
     }
+    if (uiState.smartSearch != null) {
+        SmartSearchDialog(
+            uiState = uiState.smartSearch,
+            initialText = searchText,
+            onSubmit = onSmartSearchSubmit,
+            onDismiss = onSmartSearchDismiss,
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -143,6 +158,7 @@ fun RecipeListScreen(
 private fun RecipeListTopBar(
     searchText: String,
     onSearchTextChange: (String) -> Unit,
+    onSmartSearchClick: () -> Unit,
     query: RecipeQuery,
     onFiltersChange: (RecipeQuery) -> Unit,
     onFiltersClick: () -> Unit,
@@ -180,6 +196,7 @@ private fun RecipeListTopBar(
                 RecipeSearchField(
                     text = searchText,
                     onTextChange = onSearchTextChange,
+                    onSmartSearchClick = onSmartSearchClick,
                     modifier = Modifier.weight(1f),
                 )
                 FilterButton(activeFilterCount = query.activeFilterCount, onClick = onFiltersClick)
@@ -358,6 +375,9 @@ private fun RecipeListPreview(uiState: RecipeListUiState) {
             onSearchTextChange = {},
             onFiltersChange = {},
             onRetry = {},
+            onSmartSearchOpen = {},
+            onSmartSearchSubmit = {},
+            onSmartSearchDismiss = {},
             onRecipeClick = {},
         )
     }

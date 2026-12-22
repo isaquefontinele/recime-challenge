@@ -2,7 +2,7 @@
 
 A native Android app, written in Kotlin with Jetpack Compose, for browsing and searching a collection of cooking recipes. The recipes come from a bundled JSON file, but the code is structured as if they came from a real API.
 
-> **Status:** work in progress. Browsing, search, filters and recipe details are done; AI search is next. See [Roadmap](#roadmap).
+> **Status:** work in progress. Browsing, search, filters, recipe details and AI search are done; tests, accessibility and docs are next. See [Roadmap](#roadmap).
 
 ## Goals
 
@@ -13,7 +13,7 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
   - ingredients to include or exclude
   - text in the cooking instructions
 - Handle loading, empty and error states.
-- **AI search (planned):** describe what you want in plain language, for example *"something vegetarian for 4, with tomato and no mushrooms"*. The app turns the sentence into the same filters you can set by hand. Without an API key, a rule-based parser takes over, so the feature degrades gracefully.
+- **AI search:** describe what you want in plain language, for example *"something vegetarian for 4, with tomato and no mushrooms"*. The app turns the sentence into the same filters you can set by hand. Without an API key, a rule-based parser takes over, so the feature degrades gracefully.
 
 ## Tech stack
 
@@ -62,7 +62,7 @@ The app builds and runs without a key. To let Claude interpret natural-language 
 anthropic.apiKey=your-key
 ```
 
-Without a key, or when a request fails, a rule-based interpreter is used instead.
+The sentence you type in the smart search is then sent to Anthropic. Without a key, or when a request fails, a rule-based interpreter is used instead.
 
 The key is only compiled into debug builds. Anyone can extract a key from an APK, so a production app would call its own backend, which would hold the key and limit usage.
 
@@ -134,7 +134,7 @@ Each step is a small, focused commit.
 **Phase 5: AI search**
 - [x] Rule-based query interpreter, used as the offline fallback
 - [x] AI-backed query interpreter
-- [ ] Natural-language search in the search bar
+- [x] Smart search dialog, opened from the search bar
 
 **Phase 6: quality and docs**
 - [ ] ViewModel tests

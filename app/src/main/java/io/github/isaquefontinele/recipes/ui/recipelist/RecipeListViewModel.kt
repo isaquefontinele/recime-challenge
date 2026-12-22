@@ -9,6 +9,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.domain.repository.RecipeRepository
+import io.github.isaquefontinele.recipes.domain.search.QueryInterpreter
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +22,7 @@ import javax.inject.Inject
 @HiltViewModel
 class RecipeListViewModel @Inject constructor(
     private val repository: RecipeRepository,
+    private val queryInterpreter: QueryInterpreter,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RecipeListUiState())
@@ -32,6 +34,7 @@ class RecipeListViewModel @Inject constructor(
         private set
 
     private var searchJob: Job? = null
+    private var interpretJob: Job? = null
 
     init {
         search()
@@ -57,6 +60,33 @@ class RecipeListViewModel @Inject constructor(
     }
 
     fun onRetry() = search()
+
+    fun onSmartSearchOpen() {
+        _uiState.update { it.copy(smartSearch = SmartSearchUiState()) }
+    }
+
+    fun onSmartSearchDismiss() {
+        interpretJob?.cancel()
+        _uiState.update { it.copy(smartSearch = null) }
+    }
+
+    fun onSmartSearchSubmit(sentence: String) {
+        val trimmed = sentence.trim()
+        if (trimmed.isEmpty()) return
+
+        interpretJob?.cancel()
+        _uiState.update { it.copy(smartSearch = SmartSearchUiState(isInterpreting = true)) }
+        interpretJob = viewModelScope.launch {
+            val query = queryInterpreter.interpret(trimmed)
+            if (query.isEmpty) {
+                _uiState.update { it.copy(smartSearch = SmartSearchUiState(notUnderstood = trimmed)) }
+            } else {
+                searchText = query.text
+                _uiState.update { it.copy(query = query, smartSearch = null) }
+                search()
+            }
+        }
+    }
 
     private fun search(debounceMillis: Long = 0) {
         searchJob?.cancel()

@@ -1,6 +1,7 @@
 package io.github.isaquefontinele.recipes.ui.recipelist
 
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -29,6 +30,7 @@ import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 fun RecipeSearchField(
     text: String,
     onTextChange: (String) -> Unit,
+    onSmartSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val focusManager = LocalFocusManager.current
@@ -40,14 +42,26 @@ fun RecipeSearchField(
         leadingIcon = {
             Icon(painter = painterResource(R.drawable.ic_search), contentDescription = null)
         },
-        trailingIcon = if (text.isEmpty()) {
-            null
-        } else {
-            {
-                IconButton(onClick = { onTextChange("") }) {
+        trailingIcon = {
+            Row {
+                if (text.isNotEmpty()) {
+                    IconButton(onClick = { onTextChange("") }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_close),
+                            contentDescription = stringResource(R.string.search_clear),
+                        )
+                    }
+                }
+                IconButton(
+                    onClick = {
+                        focusManager.clearFocus()
+                        onSmartSearchClick()
+                    },
+                ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_close),
-                        contentDescription = stringResource(R.string.search_clear),
+                        painter = painterResource(R.drawable.ic_auto_awesome),
+                        contentDescription = stringResource(R.string.smart_search_title),
+                        tint = MaterialTheme.colorScheme.primary,
                     )
                 }
             }
@@ -71,7 +85,12 @@ fun RecipeSearchField(
 private fun RecipeSearchFieldPreview() {
     RecipesTheme {
         Surface {
-            RecipeSearchField(text = "Risotto", onTextChange = {}, modifier = Modifier.padding(16.dp))
+            RecipeSearchField(
+                text = "Risotto",
+                onTextChange = {},
+                onSmartSearchClick = {},
+                modifier = Modifier.padding(16.dp),
+            )
         }
     }
 }

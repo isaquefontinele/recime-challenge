@@ -2,10 +2,23 @@
     <string name="app_name">Recipes</string>
 
     <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
     <string name="action_retry">Try again</string>
 
     <string name="search_placeholder">Search recipes</string>
     <string name="search_clear">Clear search</string>
+
+    <string name="smart_search_title">Smart search</string>
+    <string name="smart_search_message">Describe what you feel like cooking and we\'ll set the filters for you.</string>
+    <string name="smart_search_label">What would you like?</string>
+    <string name="smart_search_submit">Find recipes</string>
+    <string name="smart_search_loading">Reading your request</string>
+    <string name="smart_search_not_understood">Try mentioning a dish, an ingredient or a diet.</string>
+    <string-array name="smart_search_examples">
+        <item>Vegetarian for four, no mushrooms</item>
+        <item>Vegan pasta for two</item>
+        <item>Gluten free, with chicken</item>
+    </string-array>
 
     <string name="filters_title">Filters</string>
     <string name="filters_active">Filters, %1$d active</string>

@@ -5,6 +5,7 @@ package io.github.isaquefontinele.recipes.ui.recipelist
 import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
+import io.github.isaquefontinele.recipes.testing.FakeQueryInterpreter
 import io.github.isaquefontinele.recipes.testing.FakeRecipeRepository
 import io.github.isaquefontinele.recipes.testing.MainDispatcherRule
 import io.github.isaquefontinele.recipes.testing.recipe
@@ -29,10 +30,13 @@ class RecipeListViewModelTest {
     private val soup = recipe(id = "soup", title = "Soup")
     private val salad = recipe(id = "salad", title = "Salad")
     private val repository = FakeRecipeRepository(recipes = listOf(soup, salad))
+    private val interpreter = FakeQueryInterpreter()
+
+    private fun createViewModel() = RecipeListViewModel(repository, interpreter)
 
     @Test
     fun `starts loading and then shows every recipe`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         assertTrue(viewModel.uiState.value.isInitialLoading)
 
         advanceUntilIdle()
@@ -46,7 +50,7 @@ class RecipeListViewModelTest {
     @Test
     fun `no recipes results in the empty state`() = runTest {
         repository.recipes = emptyList()
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
 
         advanceUntilIdle()
 
@@ -56,7 +60,7 @@ class RecipeListViewModelTest {
     @Test
     fun `failure shows the error and retry recovers`() = runTest {
         repository.failure = RecipeError.Unavailable(IOException())
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value.error is RecipeError.Unavailable)
@@ -73,7 +77,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `typing quickly searches once with the final text`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         advanceUntilIdle()
         repository.queries.clear()
 
@@ -92,7 +96,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `changing a search without matches leaves the empty state at once`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         viewModel.onSearchTextChange("sushi")
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isEmpty)
@@ -105,7 +109,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `clearing the text restores every recipe without waiting`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         viewModel.onSearchTextChange("soup")
         advanceUntilIdle()
 
@@ -117,7 +121,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `surrounding spaces stay in the field but do not search again`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         viewModel.onSearchTextChange("soup")
         advanceUntilIdle()
         repository.queries.clear()
@@ -131,7 +135,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `a new search replaces the one still in flight`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         advanceUntilIdle()
         repository.latencyMillis = 1_000
 
@@ -150,7 +154,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `filters apply without waiting and keep the search text`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         advanceUntilIdle()
         repository.queries.clear()
 
@@ -163,7 +167,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `result count is only known once the search finishes`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         assertNull(viewModel.uiState.value.resultCount)
 
         advanceUntilIdle()
@@ -177,7 +181,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `typing in the instructions filter waits before searching`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         advanceUntilIdle()
         repository.queries.clear()
 
@@ -193,7 +197,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `resetting the filters restores the results without waiting`() = runTest {
-        val viewModel = RecipeListViewModel(repository)
+        val viewModel = createViewModel()
         viewModel.onFiltersChange(RecipeQuery(dietaryAttributes = setOf(DietaryAttribute.VEGAN), instructionsText = "oven"))
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isEmpty)
@@ -202,5 +206,58 @@ class RecipeListViewModelTest {
         runCurrent()
 
         assertEquals(listOf(soup, salad), viewModel.uiState.value.recipes)
+    }
+
+    @Test
+    fun `smart search replaces the text and the filters`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.onSearchTextChange("salad")
+        advanceUntilIdle()
+        interpreter.answer = RecipeQuery(text = "soup", excludedIngredients = setOf("mushroom"))
+        interpreter.latencyMillis = 1_000
+
+        viewModel.onSmartSearchOpen()
+        viewModel.onSmartSearchSubmit(" a soup without mushrooms ")
+        assertEquals(SmartSearchUiState(isInterpreting = true), viewModel.uiState.value.smartSearch)
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(listOf("a soup without mushrooms"), interpreter.sentences)
+        assertNull(state.smartSearch)
+        assertEquals("soup", viewModel.searchText)
+        assertEquals(interpreter.answer, state.query)
+        assertEquals(listOf(soup), state.recipes)
+    }
+
+    @Test
+    fun `a sentence without filters keeps the dialog open and the search as it was`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.onSearchTextChange("soup")
+        advanceUntilIdle()
+
+        viewModel.onSmartSearchOpen()
+        viewModel.onSmartSearchSubmit("something nice")
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(SmartSearchUiState(notUnderstood = "something nice"), state.smartSearch)
+        assertEquals(RecipeQuery(text = "soup"), state.query)
+    }
+
+    @Test
+    fun `closing the smart search discards the answer`() = runTest {
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+        interpreter.answer = RecipeQuery(text = "soup")
+        interpreter.latencyMillis = 1_000
+
+        viewModel.onSmartSearchOpen()
+        viewModel.onSmartSearchSubmit("soup")
+        advanceTimeBy(500)
+        viewModel.onSmartSearchDismiss()
+        advanceUntilIdle()
+
+        assertNull(viewModel.uiState.value.smartSearch)
+        assertEquals(RecipeQuery(), viewModel.uiState.value.query)
     }
 }
