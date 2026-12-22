@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
-import io.github.isaquefontinele.recipes.ui.recipelist.RecipeListRoute
+import io.github.isaquefontinele.recipes.ui.navigation.RecipesNavHost
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
 @AndroidEntryPoint
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RecipesTheme {
-                RecipeListRoute()
+                RecipesNavHost()
             }
         }
     }

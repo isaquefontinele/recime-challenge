@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Recipes</string>
 
+    <string name="action_back">Back</string>
     <string name="action_retry">Try again</string>
 
     <string name="search_placeholder">Search recipes</string>
@@ -45,12 +46,20 @@
     <string name="recipes_empty_search_message">Nothing matches “%1$s”. Try a different word.</string>
     <string name="recipes_empty_filters_message">No recipe matches everything you asked for. Try fewer filters.</string>
     <string name="recipes_error_title">Couldn\'t load recipes</string>
+    <string name="error_not_found_title">Recipe not found</string>
+    <string name="error_not_found">It may have been removed. Go back to browse other recipes.</string>
     <string name="error_unavailable">Check your connection and try again.</string>
     <string name="error_invalid_data">We received recipes we couldn\'t read. Try again in a moment.</string>
     <string name="error_unknown">Something unexpected happened. Try again.</string>
 
+    <string name="recipe_loading">Loading recipe</string>
+    <string name="recipe_error_title">Couldn\'t load this recipe</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_instructions">Instructions</string>
     <string name="recipe_vegetarian">Vegetarian</string>
     <string name="recipe_vegan">Vegan</string>
+    <string name="recipe_gluten_free">Gluten free</string>
+    <string name="recipe_dairy_free">Dairy free</string>
     <string name="recipe_total_time">%1$d min</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d serving</item>

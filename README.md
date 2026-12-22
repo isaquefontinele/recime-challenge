@@ -2,7 +2,7 @@
 
 A native Android app, written in Kotlin with Jetpack Compose, for browsing and searching a collection of cooking recipes. The recipes come from a bundled JSON file, but the code is structured as if they came from a real API.
 
-> **Status:** work in progress. The recipe list, search and filters are done; the detail screen is next. See [Roadmap](#roadmap).
+> **Status:** work in progress. Browsing, search, filters and recipe details are done; AI search is next. See [Roadmap](#roadmap).
 
 ## Goals
 
@@ -23,6 +23,7 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
 | UI | Jetpack Compose, Material 3 |
 | Architecture | MVVM with unidirectional data flow |
 | Dependency injection | Hilt |
+| Navigation | Navigation Compose, type-safe routes |
 | Images | Coil |
 | Serialization | kotlinx.serialization |
 | Async | Coroutines and Flow |
@@ -64,7 +65,7 @@ app/src/main/java/.../recipes
 │   ├── mapper/    DTO ↔ domain conversions
 │   └── repository/DefaultRecipeRepository
 ├── di/            Hilt modules
-└── ui/            Compose theme, shared components and the recipe list screen
+└── ui/            Compose theme, shared components, navigation, recipe list and detail screens
 ```
 
 Data flows in one direction:
@@ -114,7 +115,7 @@ Each step is a small, focused commit.
 - [x] Active filter chips
 
 **Phase 4: recipe detail**
-- [ ] Type-safe navigation and detail screen
+- [x] Type-safe navigation and detail screen
 
 **Phase 5: AI search**
 - [ ] Natural-language query interpreter: an AI-backed version and a rule-based fallback

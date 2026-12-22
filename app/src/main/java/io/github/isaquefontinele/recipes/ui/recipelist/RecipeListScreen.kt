@@ -57,12 +57,16 @@ import io.github.isaquefontinele.recipes.R
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.ui.components.MessageState
+import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 import java.io.IOException
 
 @Composable
-fun RecipeListRoute(viewModel: RecipeListViewModel = hiltViewModel()) {
+fun RecipeListRoute(
+    onRecipeClick: (String) -> Unit,
+    viewModel: RecipeListViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     RecipeListScreen(
         uiState = uiState,
@@ -70,6 +74,7 @@ fun RecipeListRoute(viewModel: RecipeListViewModel = hiltViewModel()) {
         onSearchTextChange = viewModel::onSearchTextChange,
         onFiltersChange = viewModel::onFiltersChange,
         onRetry = viewModel::onRetry,
+        onRecipeClick = onRecipeClick,
     )
 }
 
@@ -81,6 +86,7 @@ fun RecipeListScreen(
     onSearchTextChange: (String) -> Unit,
     onFiltersChange: (RecipeQuery) -> Unit,
     onRetry: () -> Unit,
+    onRecipeClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Keyed by the results: a new search starts at the top, a rotation keeps the position.
@@ -103,8 +109,9 @@ fun RecipeListScreen(
     ) { innerPadding ->
         when {
             uiState.isInitialLoading -> LoadingGrid(contentPadding = innerPadding)
-            uiState.error != null -> ErrorState(
+            uiState.error != null -> RecipeErrorState(
                 error = uiState.error,
+                title = stringResource(R.string.recipes_error_title),
                 onRetry = onRetry,
                 modifier = Modifier.padding(innerPadding),
             )
@@ -115,7 +122,7 @@ fun RecipeListScreen(
             )
             else -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
                 items(items = uiState.recipes, key = { it.id }) { recipe ->
-                    RecipeCard(recipe = recipe)
+                    RecipeCard(recipe = recipe, onClick = { onRecipeClick(recipe.id) })
                 }
             }
         }
@@ -263,27 +270,6 @@ private fun LoadingGrid(contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun ErrorState(
-    error: RecipeError,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val message = when (error) {
-        is RecipeError.Unavailable -> R.string.error_unavailable
-        is RecipeError.InvalidData -> R.string.error_invalid_data
-        is RecipeError.NotFound, is RecipeError.Unknown -> R.string.error_unknown
-    }
-    MessageState(
-        icon = R.drawable.ic_cloud_off,
-        title = stringResource(R.string.recipes_error_title),
-        message = stringResource(message),
-        modifier = modifier,
-        actionLabel = stringResource(R.string.action_retry),
-        onAction = onRetry,
-    )
-}
-
-@Composable
 private fun RecipeGrid(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
@@ -368,6 +354,7 @@ private fun RecipeListPreview(uiState: RecipeListUiState) {
             onSearchTextChange = {},
             onFiltersChange = {},
             onRetry = {},
+            onRecipeClick = {},
         )
     }
 }
