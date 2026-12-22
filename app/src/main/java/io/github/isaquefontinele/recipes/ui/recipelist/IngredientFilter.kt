@@ -79,7 +79,7 @@ fun IngredientFilter(
                     trailingIcon = {
                         Icon(
                             painter = painterResource(R.drawable.ic_close),
-                            contentDescription = stringResource(R.string.filter_ingredient_remove),
+                            contentDescription = stringResource(R.string.filter_remove),
                             modifier = Modifier.size(InputChipDefaults.IconSize),
                         )
                     },

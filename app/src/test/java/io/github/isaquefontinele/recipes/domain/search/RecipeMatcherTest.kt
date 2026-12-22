@@ -112,17 +112,17 @@ class RecipeMatcherTest {
     }
 
     @Test
-    fun `active filter count ignores free text`() {
+    fun `active filter count counts each ingredient and ignores free text`() {
         assertEquals(0, RecipeQuery(text = "pasta").activeFilterCount)
         val query = RecipeQuery(
             vegetarianOnly = true,
             veganOnly = true,
             servings = 2..4,
-            includedIngredients = setOf("tomato"),
+            includedIngredients = setOf("tomato", "basil"),
             excludedIngredients = setOf("mushroom"),
             instructionsText = "bake",
         )
-        assertEquals(6, query.activeFilterCount)
+        assertEquals(7, query.activeFilterCount)
     }
 
     @Test

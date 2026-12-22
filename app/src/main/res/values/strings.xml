@@ -28,9 +28,16 @@
     <string name="filter_exclude">Leave out</string>
     <string name="filter_exclude_hint">e.g. mushrooms</string>
     <string name="filter_ingredient_add">Add ingredient</string>
-    <string name="filter_ingredient_remove">Remove</string>
+    <string name="filter_remove">Remove</string>
     <string name="filter_instructions">Instructions mention</string>
     <string name="filter_instructions_hint">e.g. oven</string>
+    <plurals name="filter_chip_servings">
+        <item quantity="one">%1$s serving</item>
+        <item quantity="other">%1$s servings</item>
+    </plurals>
+    <string name="filter_chip_include">With %1$s</string>
+    <string name="filter_chip_exclude">No %1$s</string>
+    <string name="filter_chip_instructions">Steps: “%1$s”</string>
 
     <string name="recipes_loading">Loading recipes</string>
     <string name="recipes_empty_title">No recipes found</string>

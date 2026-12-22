@@ -92,7 +92,8 @@ fun RecipeListScreen(
             RecipeListTopBar(
                 searchText = searchText,
                 onSearchTextChange = onSearchTextChange,
-                activeFilterCount = uiState.query.activeFilterCount,
+                query = uiState.query,
+                onFiltersChange = onFiltersChange,
                 onFiltersClick = { isFilterSheetOpen = true },
                 isRefreshing = uiState.isRefreshing,
                 isContentUnderneath = gridState.canScrollBackward,
@@ -134,7 +135,8 @@ fun RecipeListScreen(
 private fun RecipeListTopBar(
     searchText: String,
     onSearchTextChange: (String) -> Unit,
-    activeFilterCount: Int,
+    query: RecipeQuery,
+    onFiltersChange: (RecipeQuery) -> Unit,
     onFiltersClick: () -> Unit,
     isRefreshing: Boolean,
     isContentUnderneath: Boolean,
@@ -172,7 +174,14 @@ private fun RecipeListTopBar(
                     onTextChange = onSearchTextChange,
                     modifier = Modifier.weight(1f),
                 )
-                FilterButton(activeFilterCount = activeFilterCount, onClick = onFiltersClick)
+                FilterButton(activeFilterCount = query.activeFilterCount, onClick = onFiltersClick)
+            }
+            if (query.activeFilterCount > 0) {
+                ActiveFilterChips(
+                    query = query,
+                    onQueryChange = onFiltersChange,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                )
             }
         }
         if (isRefreshing) {
@@ -321,6 +330,18 @@ private fun RecipeListLoadingPreview() {
 private fun RecipeListRefreshingPreview() {
     RecipeListPreview(
         RecipeListUiState(query = RecipeQuery(text = "soup"), recipes = previewRecipes, isLoading = true),
+    )
+}
+
+@Preview(name = "Active filters")
+@Composable
+private fun RecipeListActiveFiltersPreview() {
+    RecipeListPreview(
+        RecipeListUiState(
+            query = RecipeQuery(vegetarianOnly = true, excludedIngredients = setOf("mushrooms")),
+            recipes = previewRecipes.filter { it.isVegetarian },
+            isLoading = false,
+        ),
     )
 }
 

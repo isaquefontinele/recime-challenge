@@ -14,10 +14,8 @@ data class RecipeQuery(
             vegetarianOnly,
             veganOnly,
             servings != null,
-            includedIngredients.isNotEmpty(),
-            excludedIngredients.isNotEmpty(),
             instructionsText.isNotBlank(),
-        ).count { it }
+        ).count { it } + includedIngredients.size + excludedIngredients.size
 
     val isEmpty: Boolean
         get() = text.isBlank() && activeFilterCount == 0
