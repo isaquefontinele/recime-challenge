@@ -2,7 +2,7 @@
 
 A native Android app, written in Kotlin with Jetpack Compose, for browsing and searching a collection of cooking recipes. The recipes come from a bundled JSON file, but the code is structured as if they came from a real API.
 
-> **Status:** work in progress. Browsing, search, filters, recipe details and AI search are done; tests, accessibility and docs are next. See [Roadmap](#roadmap).
+> **Status:** work in progress. Browsing, search, filters, recipe details, AI search and tests are done; accessibility and docs are next. See [Roadmap](#roadmap).
 
 ## Goals
 
@@ -50,6 +50,12 @@ To build and run:
 ```bash
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest
+```
+
+The UI tests need a running emulator or a connected device:
+
+```bash
+./gradlew connectedDebugAndroidTest
 ```
 
 Or open the project in Android Studio and run the `app` configuration.
@@ -137,8 +143,8 @@ Each step is a small, focused commit.
 - [x] Smart search dialog, opened from the search bar
 
 **Phase 6: quality and docs**
-- [ ] ViewModel tests
-- [ ] Compose UI test for search
+- [x] ViewModel tests
+- [x] Compose UI test for search
 - [ ] Accessibility pass
 - [ ] Final README: design decisions, assumptions, trade-offs and known limitations
 
