@@ -125,4 +125,9 @@ class RecipeMatcherTest {
         assertEquals("glass", "glass".singular())
         assertEquals("gas", "gas".singular())
     }
+
+    @Test
+    fun `excluding a term without letters excludes nothing`() {
+        assertEquals(all, all.filterBy(RecipeQuery(excludedIngredients = setOf("!!"))))
+    }
 }

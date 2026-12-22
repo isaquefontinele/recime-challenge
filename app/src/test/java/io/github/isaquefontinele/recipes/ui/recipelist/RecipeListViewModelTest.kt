@@ -173,4 +173,20 @@ class RecipeListViewModelTest {
         advanceUntilIdle()
         assertNull(viewModel.uiState.value.resultCount)
     }
+
+    @Test
+    fun `typing in the instructions filter waits before searching`() = runTest {
+        val viewModel = RecipeListViewModel(repository)
+        advanceUntilIdle()
+        repository.queries.clear()
+
+        listOf("o", "ov", "oven").forEach { text ->
+            viewModel.onFiltersChange(viewModel.uiState.value.query.copy(instructionsText = text))
+            runCurrent()
+        }
+        assertTrue(repository.queries.isEmpty())
+
+        advanceUntilIdle()
+        assertEquals(listOf(RecipeQuery(instructionsText = "oven")), repository.queries)
+    }
 }

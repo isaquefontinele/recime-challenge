@@ -20,6 +20,14 @@
     <string name="filter_servings_1_2">1–2</string>
     <string name="filter_servings_3_4">3–4</string>
     <string name="filter_servings_5_plus">5+</string>
+    <string name="filter_include">Must include</string>
+    <string name="filter_include_hint">e.g. tomato, basil</string>
+    <string name="filter_exclude">Leave out</string>
+    <string name="filter_exclude_hint">e.g. mushrooms</string>
+    <string name="filter_ingredient_add">Add ingredient</string>
+    <string name="filter_ingredient_remove">Remove</string>
+    <string name="filter_instructions">Instructions mention</string>
+    <string name="filter_instructions_hint">e.g. oven</string>
 
     <string name="recipes_loading">Loading recipes</string>
     <string name="recipes_empty_title">No recipes found</string>

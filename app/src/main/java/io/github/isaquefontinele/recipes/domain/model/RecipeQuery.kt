@@ -19,4 +19,23 @@ data class RecipeQuery(
 
     val isEmpty: Boolean
         get() = text.isBlank() && activeFilterCount == 0
+
+    fun including(ingredients: List<String>): RecipeQuery {
+        val names = ingredients.toIngredientNames()
+        return copy(
+            includedIngredients = includedIngredients + names,
+            excludedIngredients = excludedIngredients - names,
+        )
+    }
+
+    fun excluding(ingredients: List<String>): RecipeQuery {
+        val names = ingredients.toIngredientNames()
+        return copy(
+            includedIngredients = includedIngredients - names,
+            excludedIngredients = excludedIngredients + names,
+        )
+    }
+
+    private fun List<String>.toIngredientNames(): Set<String> =
+        map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
 }

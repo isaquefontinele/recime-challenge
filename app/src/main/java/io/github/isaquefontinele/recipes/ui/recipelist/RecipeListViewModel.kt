@@ -47,10 +47,12 @@ class RecipeListViewModel @Inject constructor(
     }
 
     fun onFiltersChange(query: RecipeQuery) {
-        if (query == _uiState.value.query) return
+        val previous = _uiState.value.query
+        if (query == previous) return
 
         _uiState.update { it.copy(query = query) }
-        search()
+        val isTyping = query.instructionsText != previous.instructionsText
+        search(debounceMillis = if (isTyping) SEARCH_DEBOUNCE_MILLIS else 0)
     }
 
     fun onRetry() = search()

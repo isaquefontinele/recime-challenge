@@ -28,8 +28,7 @@ private fun Recipe.matchesText(text: String): Boolean {
 
 private fun Recipe.hasIngredient(term: String): Boolean {
     val needle = term.normalized().singular()
-    if (needle.isEmpty()) return true
-    return ingredients.any { needle in it.name.normalized() }
+    return needle.isNotEmpty() && ingredients.any { needle in it.name.normalized() }
 }
 
 private fun Recipe.matchesInstructions(text: String): Boolean {

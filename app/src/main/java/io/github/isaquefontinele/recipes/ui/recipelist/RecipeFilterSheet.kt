@@ -7,30 +7,39 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.isaquefontinele.recipes.R
@@ -51,12 +60,14 @@ fun RecipeFilterSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         RecipeFilterContent(
             query = query,
             resultCount = resultCount,
             onQueryChange = onQueryChange,
             onShowResults = {
+                focusManager.clearFocus()
                 scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
             },
         )
@@ -74,23 +85,48 @@ private fun RecipeFilterContent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .imePadding()
             .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(
-            text = stringResource(R.string.filters_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        VegetarianFilter(
-            checked = query.vegetarianOnly,
-            onCheckedChange = { onQueryChange(query.copy(vegetarianOnly = it)) },
-        )
-        ServingsFilter(
-            selected = query.servings,
-            onSelect = { onQueryChange(query.copy(servings = it)) },
-        )
+        Column(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.filters_title),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() },
+            )
+            VegetarianFilter(
+                checked = query.vegetarianOnly,
+                onCheckedChange = { onQueryChange(query.copy(vegetarianOnly = it)) },
+            )
+            ServingsFilter(
+                selected = query.servings,
+                onSelect = { onQueryChange(query.copy(servings = it)) },
+            )
+            IngredientFilter(
+                label = stringResource(R.string.filter_include),
+                placeholder = stringResource(R.string.filter_include_hint),
+                ingredients = query.includedIngredients,
+                onAdd = { onQueryChange(query.including(it)) },
+                onRemove = { onQueryChange(query.copy(includedIngredients = query.includedIngredients - it)) },
+            )
+            IngredientFilter(
+                label = stringResource(R.string.filter_exclude),
+                placeholder = stringResource(R.string.filter_exclude_hint),
+                ingredients = query.excludedIngredients,
+                onAdd = { onQueryChange(query.excluding(it)) },
+                onRemove = { onQueryChange(query.copy(excludedIngredients = query.excludedIngredients - it)) },
+            )
+            InstructionsFilter(
+                initialText = query.instructionsText,
+                onTextChange = { onQueryChange(query.copy(instructionsText = it.trim())) },
+            )
+        }
         Button(
             onClick = onShowResults,
             modifier = Modifier
@@ -151,6 +187,23 @@ private fun ServingsFilter(selected: IntRange?, onSelect: (IntRange?) -> Unit) {
 }
 
 @Composable
+private fun InstructionsFilter(initialText: String, onTextChange: (String) -> Unit) {
+    var text by rememberSaveable { mutableStateOf(initialText) }
+    OutlinedTextField(
+        value = text,
+        onValueChange = {
+            text = it
+            onTextChange(it)
+        },
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(text = stringResource(R.string.filter_instructions)) },
+        placeholder = { Text(text = stringResource(R.string.filter_instructions_hint)) },
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        singleLine = true,
+    )
+}
+
+@Composable
 private fun showResultsLabel(resultCount: Int?): String = when (resultCount) {
     null -> stringResource(R.string.filters_show_results)
     0 -> stringResource(R.string.recipes_empty_title)
@@ -164,7 +217,12 @@ private fun RecipeFilterContentPreview() {
     RecipesTheme {
         Surface {
             RecipeFilterContent(
-                query = RecipeQuery(vegetarianOnly = true, servings = ServingsOption.THREE_TO_FOUR.range),
+                query = RecipeQuery(
+                    vegetarianOnly = true,
+                    servings = ServingsOption.THREE_TO_FOUR.range,
+                    includedIngredients = setOf("tomato", "basil"),
+                    excludedIngredients = setOf("mushroom"),
+                ),
                 resultCount = 7,
                 onQueryChange = {},
                 onShowResults = {},
