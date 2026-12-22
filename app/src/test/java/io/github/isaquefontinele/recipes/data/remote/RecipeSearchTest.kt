@@ -30,6 +30,16 @@ class RecipeSearchTest {
     }
 
     @Test
+    fun `every photo in the json is bundled with the app`() {
+        val photos = response.recipes.mapNotNull { it.imageUrl }
+        assertEquals(18, photos.size)
+        photos.forEach { url ->
+            val path = url.removePrefix("file:///android_asset/")
+            assertTrue(url, File("src/main/assets/$path").isFile)
+        }
+    }
+
+    @Test
     fun `empty request returns every recipe`() {
         assertEquals(response.recipes.size, search(SearchRecipesRequest()).size)
     }

@@ -10,7 +10,7 @@
         "vegetarian",
         "gluten_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/creamy-pumpkin-risotto.webp",
       "ingredients": [
         {
           "name": "arborio rice",
@@ -69,7 +69,7 @@
         "vegetarian",
         "gluten_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/greek-salad.webp",
       "ingredients": [
         {
           "name": "tomato",
@@ -119,7 +119,7 @@
       "dietary_attributes": [
         "vegetarian"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/margherita-pizza.webp",
       "ingredients": [
         {
           "name": "pizza dough",
@@ -171,7 +171,7 @@
         "gluten_free",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/red-lentil-soup.webp",
       "ingredients": [
         {
           "name": "red lentils",
@@ -223,7 +223,7 @@
         "gluten_free",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/lemon-herb-roast-chicken.webp",
       "ingredients": [
         {
           "name": "whole chicken",
@@ -271,7 +271,7 @@
       "dietary_attributes": [
         "vegetarian"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/mushroom-stroganoff.webp",
       "ingredients": [
         {
           "name": "mushrooms",
@@ -325,7 +325,7 @@
         "gluten_free",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/grilled-salmon-with-asparagus.webp",
       "ingredients": [
         {
           "name": "salmon fillets",
@@ -428,7 +428,7 @@
       "dietary_attributes": [
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/beef-tacos.webp",
       "ingredients": [
         {
           "name": "ground beef",
@@ -480,7 +480,7 @@
         "vegan",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/spaghetti-aglio-e-olio.webp",
       "ingredients": [
         {
           "name": "spaghetti",
@@ -524,7 +524,7 @@
         "vegetarian",
         "gluten_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/shakshuka.webp",
       "ingredients": [
         {
           "name": "eggs",
@@ -581,7 +581,7 @@
         "gluten_free",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/thai-green-chicken-curry.webp",
       "ingredients": [
         {
           "name": "chicken thighs",
@@ -630,7 +630,7 @@
       "dietary_attributes": [
         "vegetarian"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/banana-pancakes.webp",
       "ingredients": [
         {
           "name": "flour",
@@ -682,7 +682,7 @@
         "vegan",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/vegetable-stir-fry-with-tofu.webp",
       "ingredients": [
         {
           "name": "firm tofu",
@@ -737,7 +737,7 @@
       "servings": 8,
       "total_time_minutes": 150,
       "dietary_attributes": [],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/classic-beef-lasagne.webp",
       "ingredients": [
         {
           "name": "ground beef",
@@ -798,7 +798,7 @@
       "dietary_attributes": [
         "vegetarian"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/caprese-toast.webp",
       "ingredients": [
         {
           "name": "sourdough bread",
@@ -885,7 +885,7 @@
         "vegan",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/black-bean-burgers.webp",
       "ingredients": [
         {
           "name": "black beans",
@@ -936,7 +936,7 @@
       "dietary_attributes": [
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/prawn-and-garlic-linguine.webp",
       "ingredients": [
         {
           "name": "linguine",
@@ -991,7 +991,7 @@
         "vegan",
         "dairy_free"
       ],
-      "image_url": null,
+      "image_url": "file:///android_asset/images/overnight-oats-with-berries.webp",
       "ingredients": [
         {
           "name": "rolled oats",

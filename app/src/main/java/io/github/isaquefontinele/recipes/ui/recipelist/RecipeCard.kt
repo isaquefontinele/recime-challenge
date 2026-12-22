@@ -33,7 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.isaquefontinele.recipes.R
 import io.github.isaquefontinele.recipes.domain.model.Recipe
-import io.github.isaquefontinele.recipes.ui.components.RecipeArtwork
+import io.github.isaquefontinele.recipes.ui.components.RecipeImage
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
@@ -49,8 +49,8 @@ fun RecipeCard(
         ),
     ) {
         Box {
-            RecipeArtwork(
-                recipeId = recipe.id,
+            RecipeImage(
+                recipe = recipe,
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f),

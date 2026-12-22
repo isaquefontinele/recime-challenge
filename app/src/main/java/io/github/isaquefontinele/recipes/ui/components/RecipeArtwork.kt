@@ -17,10 +17,10 @@ fun RecipeArtwork(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val (container, content) = when (recipeId.hashCode().mod(3)) {
-        0 -> colors.primaryContainer to colors.onPrimaryContainer
-        1 -> colors.secondaryContainer to colors.onSecondaryContainer
-        else -> colors.surfaceVariant to colors.onSurfaceVariant
+    val (container, content) = if (recipeId.hashCode() % 2 == 0) {
+        colors.primaryContainer to colors.onPrimaryContainer
+    } else {
+        colors.secondaryContainer to colors.onSecondaryContainer
     }
     Box(
         modifier = modifier.background(container),

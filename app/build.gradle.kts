@@ -54,6 +54,7 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
 
+    implementation(libs.coil.compose)
     implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.hilt.android)

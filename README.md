@@ -23,6 +23,7 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
 | UI | Jetpack Compose, Material 3 |
 | Architecture | MVVM with unidirectional data flow |
 | Dependency injection | Hilt |
+| Images | Coil |
 | Serialization | kotlinx.serialization |
 | Async | Coroutines and Flow |
 | Tests | JUnit 4, kotlinx-coroutines-test |
@@ -76,6 +77,12 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 - **`AssetRecipeApi`** plays the server. It reads `assets/recipes.json` off the main thread, adds a small simulated latency so loading states are visible, and applies the search filters.
 - **`DefaultRecipeRepository`** returns `Result` and maps failures to a sealed `RecipeError` (`NotFound`, `Unavailable`, `InvalidData`, `Unknown`). Coroutine cancellation is rethrown, never reported as an error.
 
+## Image credits
+
+The recipe photos are free to use and for illustration only: they may not match the actual recipe. They come from Wikimedia Commons, and [IMAGE_CREDITS.md](IMAGE_CREDITS.md) lists each author, source and licence.
+
+Two recipes, Chickpea Curry and Mushroom and Spinach Omelette, have no photo on purpose. They show how the app handles missing data: a default coloured artwork takes the photo's place.
+
 ## Roadmap
 
 Each step is a small, focused commit.
@@ -97,6 +104,7 @@ Each step is a small, focused commit.
 - [x] List ViewModel and UI state
 - [x] Adaptive recipe grid with previews
 - [x] Loading, empty and error states
+- [x] Recipe photos, with a default artwork when one is missing
 
 **Phase 3: search**
 - [x] Search bar with debounce
