@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -5,6 +7,12 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
+
+val anthropicApiKey: Provider<String> = providers
+    .fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+    .asText
+    .map { text -> Properties().apply { load(text.reader()) }.getProperty("anthropic.apiKey").orEmpty().trim() }
+    .orElse("")
 
 android {
     namespace = "io.github.isaquefontinele.recipes"
@@ -23,8 +31,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "ANTHROPIC_API_KEY", "\"${anthropicApiKey.get()}\"")
+        }
         release {
             isMinifyEnabled = false
+            // A key inside an APK can be extracted, so release builds never carry it.
+            buildConfigField("String", "ANTHROPIC_API_KEY", "\"\"")
         }
     }
 
@@ -35,6 +48,11 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
 }
 
@@ -57,6 +75,7 @@ dependencies {
 
     implementation(libs.coil.compose)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.anthropic.java)
 
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
@@ -64,4 +83,5 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.okhttp.mockwebserver)
 }

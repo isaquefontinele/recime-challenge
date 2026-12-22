@@ -26,8 +26,9 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
 | Navigation | Navigation Compose, type-safe routes |
 | Images | Coil |
 | Serialization | kotlinx.serialization |
+| AI | Claude Opus 5.6 through the Anthropic Java SDK |
 | Async | Coroutines and Flow |
-| Tests | JUnit 4, kotlinx-coroutines-test |
+| Tests | JUnit 4, kotlinx-coroutines-test, MockWebServer |
 | Build | Gradle 9.8, AGP 9.5, version catalog |
 | SDK | min 26, target 37, compile 37.2 |
 | IDE | Android Studio Rabbit 2 (2026.2.2) or newer |
@@ -53,6 +54,18 @@ To build and run:
 
 Or open the project in Android Studio and run the `app` configuration.
 
+### Anthropic API key (optional)
+
+The app builds and runs without a key. To let Claude interpret natural-language searches, add a key from the [Claude Console](https://platform.claude.com) to `local.properties`, which git ignores:
+
+```properties
+anthropic.apiKey=your-key
+```
+
+Without a key, or when a request fails, a rule-based interpreter is used instead.
+
+The key is only compiled into debug builds. Anyone can extract a key from an APK, so a production app would call its own backend, which would hold the key and limit usage.
+
 ## Architecture
 
 The project is a single `:app` module organised by layer:
@@ -61,6 +74,7 @@ The project is a single `:app` module organised by layer:
 app/src/main/java/.../recipes
 ├── domain/        Pure Kotlin: models, RecipeQuery, matching rules, repository interface
 ├── data/
+│   ├── ai/        Claude query interpreter, with a fallback to the rules
 │   ├── remote/    RecipeApi (the API boundary), AssetRecipeApi, DTOs
 │   ├── mapper/    DTO ↔ domain conversions
 │   └── repository/DefaultRecipeRepository
@@ -119,7 +133,7 @@ Each step is a small, focused commit.
 
 **Phase 5: AI search**
 - [x] Rule-based query interpreter, used as the offline fallback
-- [ ] AI-backed query interpreter
+- [x] AI-backed query interpreter
 - [ ] Natural-language search in the search bar
 
 **Phase 6: quality and docs**
