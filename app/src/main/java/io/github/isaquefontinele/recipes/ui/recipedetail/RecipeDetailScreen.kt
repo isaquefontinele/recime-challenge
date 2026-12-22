@@ -127,20 +127,26 @@ private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(contentPadding)
-            .padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
+            .padding(bottom = 32.dp),
         contentAlignment = Alignment.TopCenter,
     ) {
         if (maxWidth < TWO_PANE_MIN_WIDTH) {
             Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                RecipeSummary(recipe)
-                RecipeSteps(recipe)
+                RecipePhoto(recipe)
+                RecipeHeader(recipe, modifier = Modifier.padding(horizontal = 16.dp))
+                RecipeSteps(recipe, modifier = Modifier.padding(horizontal = 16.dp))
             }
         } else {
             Row(
-                modifier = Modifier.widthIn(max = 1000.dp),
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .widthIn(max = 1000.dp),
                 horizontalArrangement = Arrangement.spacedBy(32.dp),
             ) {
-                RecipeSummary(recipe, modifier = Modifier.weight(1f))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                    RecipePhoto(recipe, modifier = Modifier.clip(MaterialTheme.shapes.large))
+                    RecipeHeader(recipe)
+                }
                 RecipeSteps(recipe, modifier = Modifier.weight(1f))
             }
         }
@@ -148,17 +154,13 @@ private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun RecipeSummary(recipe: Recipe, modifier: Modifier = Modifier) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(24.dp)) {
-        RecipeImage(
-            recipe = recipe,
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(4f / 3f)
-                .clip(MaterialTheme.shapes.large),
-        )
-        RecipeHeader(recipe)
-    }
+private fun RecipePhoto(recipe: Recipe, modifier: Modifier = Modifier) {
+    RecipeImage(
+        recipe = recipe,
+        modifier = modifier
+            .fillMaxWidth()
+            .aspectRatio(4f / 3f),
+    )
 }
 
 @Composable
@@ -170,8 +172,8 @@ private fun RecipeSteps(recipe: Recipe, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun RecipeHeader(recipe: Recipe) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun RecipeHeader(recipe: Recipe, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             text = recipe.title,
             style = MaterialTheme.typography.headlineMedium,
@@ -300,7 +302,7 @@ private fun SectionTitle(text: String) {
     )
 }
 
-private val TWO_PANE_MIN_WIDTH = 600.dp
+private val TWO_PANE_MIN_WIDTH = 640.dp
 
 @Preview(name = "Phone", heightDp = 1100)
 @Preview(name = "Phone, dark", heightDp = 1100, uiMode = Configuration.UI_MODE_NIGHT_YES)
