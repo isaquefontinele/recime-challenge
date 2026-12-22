@@ -12,10 +12,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.isaquefontinele.recipes.data.remote.AssetRecipeApi
 import io.github.isaquefontinele.recipes.data.repository.DefaultRecipeRepository
+import io.github.isaquefontinele.recipes.data.repository.LocalFavoritesRepository
 import io.github.isaquefontinele.recipes.domain.search.RuleBasedQueryInterpreter
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +25,9 @@ import kotlinx.serialization.json.Json
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
+import java.io.File
 import kotlin.time.Duration
 
 /** Runs the real screen, ViewModel and bundled recipes together, without the network. */
@@ -33,6 +37,9 @@ class RecipeSearchUiTest {
     @get:Rule
     val compose = createComposeRule()
 
+    @get:Rule
+    val folder = TemporaryFolder()
+
     @Before
     fun openRecipeList() {
         val api = AssetRecipeApi(
@@ -41,7 +48,12 @@ class RecipeSearchUiTest {
             ioDispatcher = Dispatchers.IO,
             latency = Duration.ZERO,
         )
-        val viewModel = RecipeListViewModel(DefaultRecipeRepository(api), RuleBasedQueryInterpreter())
+        val favorites = PreferenceDataStoreFactory.create { File(folder.root, "favorites.preferences_pb") }
+        val viewModel = RecipeListViewModel(
+            repository = DefaultRecipeRepository(api),
+            queryInterpreter = RuleBasedQueryInterpreter(),
+            favoritesRepository = LocalFavoritesRepository(favorites),
+        )
         compose.setContent {
             RecipesTheme {
                 RecipeListRoute(onRecipeClick = {}, viewModel = viewModel)

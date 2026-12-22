@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
+import io.github.isaquefontinele.recipes.domain.repository.FavoritesRepository
 import io.github.isaquefontinele.recipes.domain.repository.RecipeRepository
 import io.github.isaquefontinele.recipes.domain.search.QueryInterpreter
 import kotlinx.coroutines.Job
@@ -23,6 +24,7 @@ import javax.inject.Inject
 class RecipeListViewModel @Inject constructor(
     private val repository: RecipeRepository,
     private val queryInterpreter: QueryInterpreter,
+    private val favoritesRepository: FavoritesRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RecipeListUiState())
@@ -38,6 +40,9 @@ class RecipeListViewModel @Inject constructor(
 
     init {
         search()
+        viewModelScope.launch {
+            favoritesRepository.favoriteIds.collect { ids -> _uiState.update { it.copy(favoriteIds = ids) } }
+        }
     }
 
     fun onSearchTextChange(text: String) {
@@ -60,6 +65,10 @@ class RecipeListViewModel @Inject constructor(
     }
 
     fun onRetry() = search()
+
+    fun onFavoriteToggle(recipeId: String) {
+        viewModelScope.launch { favoritesRepository.toggle(recipeId) }
+    }
 
     fun onSmartSearchOpen() {
         _uiState.update { it.copy(smartSearch = SmartSearchUiState()) }

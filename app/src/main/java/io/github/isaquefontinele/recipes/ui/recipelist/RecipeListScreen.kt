@@ -78,6 +78,7 @@ fun RecipeListRoute(
         onSmartSearchOpen = viewModel::onSmartSearchOpen,
         onSmartSearchSubmit = viewModel::onSmartSearchSubmit,
         onSmartSearchDismiss = viewModel::onSmartSearchDismiss,
+        onFavoriteToggle = viewModel::onFavoriteToggle,
         onRecipeClick = onRecipeClick,
     )
 }
@@ -93,6 +94,7 @@ fun RecipeListScreen(
     onSmartSearchOpen: () -> Unit,
     onSmartSearchSubmit: (String) -> Unit,
     onSmartSearchDismiss: () -> Unit,
+    onFavoriteToggle: (String) -> Unit,
     onRecipeClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -130,7 +132,12 @@ fun RecipeListScreen(
             )
             else -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
                 items(items = uiState.recipes, key = { it.id }) { recipe ->
-                    RecipeCard(recipe = recipe, onClick = { onRecipeClick(recipe.id) })
+                    RecipeCard(
+                        recipe = recipe,
+                        isFavorite = recipe.id in uiState.favoriteIds,
+                        onClick = { onRecipeClick(recipe.id) },
+                        onFavoriteToggle = { onFavoriteToggle(recipe.id) },
+                    )
                 }
             }
         }
@@ -320,7 +327,13 @@ private const val SKELETON_COUNT = 12
 @Preview(name = "Tablet", widthDp = 840, heightDp = 600)
 @Composable
 private fun RecipeListScreenPreview() {
-    RecipeListPreview(RecipeListUiState(recipes = previewRecipes, isLoading = false))
+    RecipeListPreview(
+        RecipeListUiState(
+            recipes = previewRecipes,
+            isLoading = false,
+            favoriteIds = setOf(previewRecipes.first().id),
+        ),
+    )
 }
 
 @Preview(name = "Loading")
@@ -378,6 +391,7 @@ private fun RecipeListPreview(uiState: RecipeListUiState) {
             onSmartSearchOpen = {},
             onSmartSearchSubmit = {},
             onSmartSearchDismiss = {},
+            onFavoriteToggle = {},
             onRecipeClick = {},
         )
     }

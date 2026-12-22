@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import io.github.isaquefontinele.recipes.R
 import io.github.isaquefontinele.recipes.domain.model.Recipe
 import io.github.isaquefontinele.recipes.ui.components.IconLabel
+import io.github.isaquefontinele.recipes.ui.components.PhotoFavoriteButton
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
@@ -36,7 +37,9 @@ import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 @Composable
 fun RecipeCard(
     recipe: Recipe,
+    isFavorite: Boolean,
     onClick: () -> Unit,
+    onFavoriteToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -59,9 +62,15 @@ fun RecipeCard(
                     isVegan = recipe.isVegan,
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(8.dp),
+                        .padding(start = 8.dp, top = 8.dp, end = 32.dp),
                 )
             }
+            PhotoFavoriteButton(
+                isFavorite = isFavorite,
+                recipeTitle = recipe.title,
+                onToggle = onFavoriteToggle,
+                modifier = Modifier.align(Alignment.TopEnd),
+            )
         }
         Column(
             modifier = Modifier.padding(12.dp),
@@ -114,6 +123,7 @@ private fun VegetarianBadge(
             icon = R.drawable.ic_eco,
             text = stringResource(if (isVegan) R.string.recipe_vegan else R.string.recipe_vegetarian),
             color = MaterialTheme.colorScheme.onTertiaryContainer,
+            maxLines = 1,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
         )
     }
@@ -124,6 +134,12 @@ private fun VegetarianBadge(
 @Composable
 private fun RecipeCardPreview() {
     RecipesTheme {
-        RecipeCard(recipe = previewRecipes.first(), onClick = {}, modifier = Modifier.width(180.dp))
+        RecipeCard(
+            recipe = previewRecipes.first(),
+            isFavorite = true,
+            onClick = {},
+            onFavoriteToggle = {},
+            modifier = Modifier.width(180.dp),
+        )
     }
 }

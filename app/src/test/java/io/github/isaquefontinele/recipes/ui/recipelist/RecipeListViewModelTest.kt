@@ -5,6 +5,7 @@ package io.github.isaquefontinele.recipes.ui.recipelist
 import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
+import io.github.isaquefontinele.recipes.testing.FakeFavoritesRepository
 import io.github.isaquefontinele.recipes.testing.FakeQueryInterpreter
 import io.github.isaquefontinele.recipes.testing.FakeRecipeRepository
 import io.github.isaquefontinele.recipes.testing.MainDispatcherRule
@@ -31,8 +32,9 @@ class RecipeListViewModelTest {
     private val salad = recipe(id = "salad", title = "Salad")
     private val repository = FakeRecipeRepository(recipes = listOf(soup, salad))
     private val interpreter = FakeQueryInterpreter()
+    private val favorites = FakeFavoritesRepository()
 
-    private fun createViewModel() = RecipeListViewModel(repository, interpreter)
+    private fun createViewModel() = RecipeListViewModel(repository, interpreter, favorites)
 
     @Test
     fun `starts loading and then shows every recipe`() = runTest {
@@ -259,5 +261,21 @@ class RecipeListViewModelTest {
 
         assertNull(viewModel.uiState.value.smartSearch)
         assertEquals(RecipeQuery(), viewModel.uiState.value.query)
+    }
+
+    @Test
+    fun `favourites can be toggled and do not search again`() = runTest {
+        favorites.toggle("salad")
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+        assertEquals(setOf("salad"), viewModel.uiState.value.favoriteIds)
+        repository.queries.clear()
+
+        viewModel.onFavoriteToggle("soup")
+        viewModel.onFavoriteToggle("salad")
+        advanceUntilIdle()
+
+        assertEquals(setOf("soup"), viewModel.uiState.value.favoriteIds)
+        assertTrue(repository.queries.isEmpty())
     }
 }

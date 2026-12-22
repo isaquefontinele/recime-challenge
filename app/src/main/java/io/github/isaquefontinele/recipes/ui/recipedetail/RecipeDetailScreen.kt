@@ -52,6 +52,7 @@ import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.Ingredient
 import io.github.isaquefontinele.recipes.domain.model.Recipe
 import io.github.isaquefontinele.recipes.domain.model.RecipeError
+import io.github.isaquefontinele.recipes.ui.components.FavoriteButton
 import io.github.isaquefontinele.recipes.ui.components.IconLabel
 import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
@@ -67,7 +68,12 @@ fun RecipeDetailRoute(
         hiltViewModel<RecipeDetailViewModel, RecipeDetailViewModel.Factory> { it.create(recipeId) },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    RecipeDetailScreen(uiState = uiState, onBack = onBack, onRetry = viewModel::onRetry)
+    RecipeDetailScreen(
+        uiState = uiState,
+        onBack = onBack,
+        onRetry = viewModel::onRetry,
+        onFavoriteToggle = viewModel::onFavoriteToggle,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,6 +82,7 @@ fun RecipeDetailScreen(
     uiState: RecipeDetailUiState,
     onBack: () -> Unit,
     onRetry: () -> Unit,
+    onFavoriteToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
@@ -89,6 +96,15 @@ fun RecipeDetailScreen(
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = stringResource(R.string.action_back),
+                        )
+                    }
+                },
+                actions = {
+                    if (uiState is RecipeDetailUiState.Success) {
+                        FavoriteButton(
+                            isFavorite = uiState.isFavorite,
+                            recipeTitle = uiState.recipe.title,
+                            onToggle = onFavoriteToggle,
                         )
                     }
                 },
@@ -300,7 +316,7 @@ private val TWO_PANE_MIN_WIDTH = 640.dp
 @Preview(name = "Tablet", widthDp = 840, heightDp = 1100)
 @Composable
 private fun RecipeDetailScreenPreview() {
-    RecipeDetailPreview(RecipeDetailUiState.Success(previewRecipes.first()))
+    RecipeDetailPreview(RecipeDetailUiState.Success(previewRecipes.first(), isFavorite = true))
 }
 
 @Preview(name = "Loading")
@@ -318,6 +334,6 @@ private fun RecipeDetailNotFoundPreview() {
 @Composable
 private fun RecipeDetailPreview(uiState: RecipeDetailUiState) {
     RecipesTheme {
-        RecipeDetailScreen(uiState = uiState, onBack = {}, onRetry = {})
+        RecipeDetailScreen(uiState = uiState, onBack = {}, onRetry = {}, onFavoriteToggle = {})
     }
 }

@@ -10,6 +10,7 @@ data class RecipeListUiState(
     val isLoading: Boolean = true,
     val error: RecipeError? = null,
     val smartSearch: SmartSearchUiState? = null,
+    val favoriteIds: Set<String> = emptySet(),
 ) {
     val isInitialLoading: Boolean
         get() = isLoading && recipes.isEmpty() && error == null

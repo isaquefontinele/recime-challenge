@@ -62,6 +62,8 @@
     <string name="error_invalid_data">We received recipes we couldn\'t read. Try again in a moment.</string>
     <string name="error_unknown">Something unexpected happened. Try again.</string>
 
+    <string name="favorite_recipe">Favourite: %1$s</string>
+
     <string name="recipe_loading">Loading recipe</string>
     <string name="recipe_error_title">Couldn\'t load this recipe</string>
     <string name="recipe_ingredients">Ingredients</string>
