@@ -189,4 +189,17 @@ class RecipeListViewModelTest {
         advanceUntilIdle()
         assertEquals(listOf(RecipeQuery(instructionsText = "oven")), repository.queries)
     }
+
+    @Test
+    fun `resetting the filters restores the results without waiting`() = runTest {
+        val viewModel = RecipeListViewModel(repository)
+        viewModel.onFiltersChange(RecipeQuery(veganOnly = true, instructionsText = "oven"))
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.isEmpty)
+
+        viewModel.onFiltersChange(viewModel.uiState.value.query.withoutFilters())
+        runCurrent()
+
+        assertEquals(listOf(soup, salad), viewModel.uiState.value.recipes)
+    }
 }

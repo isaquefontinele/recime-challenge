@@ -24,6 +24,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -82,6 +83,8 @@ private fun RecipeFilterContent(
     onShowResults: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val focusManager = LocalFocusManager.current
+    var instructionsText by rememberSaveable { mutableStateOf(query.instructionsText) }
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -95,10 +98,13 @@ private fun RecipeFilterContent(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(
-                text = stringResource(R.string.filters_title),
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.semantics { heading() },
+            FilterHeader(
+                canReset = query.activeFilterCount > 0,
+                onReset = {
+                    focusManager.clearFocus()
+                    instructionsText = ""
+                    onQueryChange(query.withoutFilters())
+                },
             )
             Column {
                 DietSwitch(
@@ -133,8 +139,11 @@ private fun RecipeFilterContent(
                 onRemove = { onQueryChange(query.copy(excludedIngredients = query.excludedIngredients - it)) },
             )
             InstructionsFilter(
-                initialText = query.instructionsText,
-                onTextChange = { onQueryChange(query.copy(instructionsText = it.trim())) },
+                text = instructionsText,
+                onTextChange = {
+                    instructionsText = it
+                    onQueryChange(query.copy(instructionsText = it.trim()))
+                },
             )
         }
         Button(
@@ -144,6 +153,22 @@ private fun RecipeFilterContent(
                 .heightIn(min = 48.dp),
         ) {
             Text(text = showResultsLabel(resultCount))
+        }
+    }
+}
+
+@Composable
+private fun FilterHeader(canReset: Boolean, onReset: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = stringResource(R.string.filters_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() },
+        )
+        TextButton(onClick = onReset, enabled = canReset) {
+            Text(text = stringResource(R.string.filters_reset))
         }
     }
 }
@@ -202,14 +227,10 @@ private fun ServingsFilter(selected: IntRange?, onSelect: (IntRange?) -> Unit) {
 }
 
 @Composable
-private fun InstructionsFilter(initialText: String, onTextChange: (String) -> Unit) {
-    var text by rememberSaveable { mutableStateOf(initialText) }
+private fun InstructionsFilter(text: String, onTextChange: (String) -> Unit) {
     OutlinedTextField(
         value = text,
-        onValueChange = {
-            text = it
-            onTextChange(it)
-        },
+        onValueChange = onTextChange,
         modifier = Modifier.fillMaxWidth(),
         label = { Text(text = stringResource(R.string.filter_instructions)) },
         placeholder = { Text(text = stringResource(R.string.filter_instructions_hint)) },

@@ -22,6 +22,8 @@ data class RecipeQuery(
     val isEmpty: Boolean
         get() = text.isBlank() && activeFilterCount == 0
 
+    fun withoutFilters(): RecipeQuery = RecipeQuery(text = text)
+
     fun including(ingredients: List<String>): RecipeQuery {
         val names = ingredients.toIngredientNames()
         return copy(

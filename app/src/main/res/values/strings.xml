@@ -8,6 +8,7 @@
 
     <string name="filters_title">Filters</string>
     <string name="filters_active">Filters, %1$d active</string>
+    <string name="filters_reset">Reset filters</string>
     <string name="filters_show_results">Show recipes</string>
     <plurals name="filters_show_results_count">
         <item quantity="one">Show %1$d recipe</item>
@@ -35,7 +36,7 @@
     <string name="recipes_empty_title">No recipes found</string>
     <string name="recipes_empty_message">There is nothing to show here right now.</string>
     <string name="recipes_empty_search_message">Nothing matches “%1$s”. Try a different word.</string>
-    <string name="recipes_empty_filters_message">No recipe matches everything you asked for. Try removing a filter.</string>
+    <string name="recipes_empty_filters_message">No recipe matches everything you asked for. Try fewer filters.</string>
     <string name="recipes_error_title">Couldn\'t load recipes</string>
     <string name="error_unavailable">Check your connection and try again.</string>
     <string name="error_invalid_data">We received recipes we couldn\'t read. Try again in a moment.</string>

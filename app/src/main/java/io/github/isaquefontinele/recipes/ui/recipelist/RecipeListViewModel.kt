@@ -51,7 +51,8 @@ class RecipeListViewModel @Inject constructor(
         if (query == previous) return
 
         _uiState.update { it.copy(query = query) }
-        val isTyping = query.instructionsText != previous.instructionsText
+        val isTyping = query.instructionsText.isNotEmpty() &&
+            query.instructionsText != previous.instructionsText
         search(debounceMillis = if (isTyping) SEARCH_DEBOUNCE_MILLIS else 0)
     }
 

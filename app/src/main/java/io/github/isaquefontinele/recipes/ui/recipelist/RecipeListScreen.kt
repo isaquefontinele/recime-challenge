@@ -109,6 +109,7 @@ fun RecipeListScreen(
             )
             uiState.isEmpty -> EmptyState(
                 query = uiState.query,
+                onResetFilters = { onFiltersChange(uiState.query.withoutFilters()) },
                 modifier = Modifier.padding(innerPadding),
             )
             else -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
@@ -217,16 +218,23 @@ private fun FilterButton(activeFilterCount: Int, onClick: () -> Unit) {
 }
 
 @Composable
-private fun EmptyState(query: RecipeQuery, modifier: Modifier = Modifier) {
+private fun EmptyState(
+    query: RecipeQuery,
+    onResetFilters: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val hasFilters = query.activeFilterCount > 0
     MessageState(
         icon = R.drawable.ic_restaurant,
         title = stringResource(R.string.recipes_empty_title),
         message = when {
-            query.activeFilterCount > 0 -> stringResource(R.string.recipes_empty_filters_message)
+            hasFilters -> stringResource(R.string.recipes_empty_filters_message)
             query.text.isNotEmpty() -> stringResource(R.string.recipes_empty_search_message, query.text)
             else -> stringResource(R.string.recipes_empty_message)
         },
         modifier = modifier,
+        actionLabel = if (hasFilters) stringResource(R.string.filters_reset) else null,
+        onAction = onResetFilters,
     )
 }
 

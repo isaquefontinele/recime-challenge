@@ -22,4 +22,19 @@ class RecipeQueryTest {
         assertEquals(emptySet<String>(), excluded.includedIngredients)
         assertEquals(setOf("onion", "tomato"), excluded.excludedIngredients)
     }
+
+    @Test
+    fun `resetting the filters keeps the search text`() {
+        val query = RecipeQuery(
+            text = "soup",
+            vegetarianOnly = true,
+            veganOnly = true,
+            servings = 1..2,
+            includedIngredients = setOf("tomato"),
+            excludedIngredients = setOf("onion"),
+            instructionsText = "oven",
+        )
+
+        assertEquals(RecipeQuery(text = "soup"), query.withoutFilters())
+    }
 }

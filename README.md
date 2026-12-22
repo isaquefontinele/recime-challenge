@@ -102,7 +102,8 @@ Each step is a small, focused commit.
 - [x] Search bar with debounce
 - [x] Filter bottom sheet: vegetarian, vegan and servings
 - [x] Include and exclude ingredients, instruction search
-- [ ] Active filter chips and "clear all"
+- [x] Reset all filters
+- [ ] Active filter chips
 
 **Phase 4: recipe detail**
 - [ ] Type-safe navigation and detail screen
