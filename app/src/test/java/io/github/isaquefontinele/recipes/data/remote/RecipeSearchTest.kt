@@ -42,6 +42,13 @@ class RecipeSearchTest {
     }
 
     @Test
+    fun `vegan filter returns only vegan recipes`() {
+        val ids = search(SearchRecipesRequest(vegan = true))
+        assertEquals(6, ids.size)
+        response.recipes.filter { it.id in ids }.forEach { assertTrue(it.toDomain().isVegan) }
+    }
+
+    @Test
     fun `servings range is applied on both ends`() {
         val recipes = response.search(SearchRecipesRequest(minServings = 2, maxServings = 3)).recipes
         assertTrue(recipes.isNotEmpty())

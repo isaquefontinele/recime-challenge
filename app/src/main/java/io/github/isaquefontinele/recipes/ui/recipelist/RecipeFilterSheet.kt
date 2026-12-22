@@ -100,10 +100,20 @@ private fun RecipeFilterContent(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading() },
             )
-            VegetarianFilter(
-                checked = query.vegetarianOnly,
-                onCheckedChange = { onQueryChange(query.copy(vegetarianOnly = it)) },
-            )
+            Column {
+                DietSwitch(
+                    label = stringResource(R.string.filter_vegetarian),
+                    hint = stringResource(R.string.filter_vegetarian_hint),
+                    checked = query.vegetarianOnly,
+                    onCheckedChange = { onQueryChange(query.copy(vegetarianOnly = it)) },
+                )
+                DietSwitch(
+                    label = stringResource(R.string.filter_vegan),
+                    hint = stringResource(R.string.filter_vegan_hint),
+                    checked = query.veganOnly,
+                    onCheckedChange = { onQueryChange(query.copy(veganOnly = it)) },
+                )
+            }
             ServingsFilter(
                 selected = query.servings,
                 onSelect = { onQueryChange(query.copy(servings = it)) },
@@ -139,7 +149,12 @@ private fun RecipeFilterContent(
 }
 
 @Composable
-private fun VegetarianFilter(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun DietSwitch(
+    label: String,
+    hint: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -150,11 +165,11 @@ private fun VegetarianFilter(checked: Boolean, onCheckedChange: (Boolean) -> Uni
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.filter_vegetarian),
+                text = label,
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                text = stringResource(R.string.filter_vegetarian_hint),
+                text = hint,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

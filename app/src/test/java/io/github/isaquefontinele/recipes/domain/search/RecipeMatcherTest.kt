@@ -68,6 +68,12 @@ class RecipeMatcherTest {
     }
 
     @Test
+    fun `vegan filter leaves out vegetarian recipes`() {
+        assertEquals(listOf(curry), all.filterBy(RecipeQuery(veganOnly = true)))
+        assertEquals(listOf(curry), all.filterBy(RecipeQuery(vegetarianOnly = true, veganOnly = true)))
+    }
+
+    @Test
     fun `servings filter is inclusive`() {
         assertEquals(listOf(risotto, curry), all.filterBy(RecipeQuery(servings = 3..4)))
         assertEquals(listOf(tacos), all.filterBy(RecipeQuery(servings = 1..2)))
@@ -110,12 +116,13 @@ class RecipeMatcherTest {
         assertEquals(0, RecipeQuery(text = "pasta").activeFilterCount)
         val query = RecipeQuery(
             vegetarianOnly = true,
+            veganOnly = true,
             servings = 2..4,
             includedIngredients = setOf("tomato"),
             excludedIngredients = setOf("mushroom"),
             instructionsText = "bake",
         )
-        assertEquals(5, query.activeFilterCount)
+        assertEquals(6, query.activeFilterCount)
     }
 
     @Test

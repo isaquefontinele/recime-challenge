@@ -32,7 +32,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.isaquefontinele.recipes.R
-import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.Recipe
 import io.github.isaquefontinele.recipes.ui.components.RecipeArtwork
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
@@ -58,7 +57,7 @@ fun RecipeCard(
             )
             if (recipe.isVegetarian) {
                 VegetarianBadge(
-                    isVegan = DietaryAttribute.VEGAN in recipe.dietaryAttributes,
+                    isVegan = recipe.isVegan,
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(8.dp),

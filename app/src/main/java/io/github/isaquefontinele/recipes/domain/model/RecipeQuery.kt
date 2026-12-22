@@ -3,6 +3,7 @@ package io.github.isaquefontinele.recipes.domain.model
 data class RecipeQuery(
     val text: String = "",
     val vegetarianOnly: Boolean = false,
+    val veganOnly: Boolean = false,
     val servings: IntRange? = null,
     val includedIngredients: Set<String> = emptySet(),
     val excludedIngredients: Set<String> = emptySet(),
@@ -11,6 +12,7 @@ data class RecipeQuery(
     val activeFilterCount: Int
         get() = listOf(
             vegetarianOnly,
+            veganOnly,
             servings != null,
             includedIngredients.isNotEmpty(),
             excludedIngredients.isNotEmpty(),

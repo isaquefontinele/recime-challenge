@@ -13,5 +13,8 @@ data class Recipe(
 ) {
     val isVegetarian: Boolean
         get() = DietaryAttribute.VEGETARIAN in dietaryAttributes ||
-            DietaryAttribute.VEGAN in dietaryAttributes
+            isVegan
+
+    val isVegan: Boolean
+        get() = DietaryAttribute.VEGAN in dietaryAttributes
 }
