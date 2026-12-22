@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.isaquefontinele.recipes.R
@@ -38,7 +39,13 @@ fun RecipeSearchField(
         value = text,
         onValueChange = onTextChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(text = stringResource(R.string.search_placeholder)) },
+        placeholder = {
+            Text(
+                text = stringResource(R.string.search_placeholder),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         leadingIcon = {
             Icon(painter = painterResource(R.drawable.ic_search), contentDescription = null)
         },
