@@ -52,8 +52,8 @@ fun RecipeCardSkeleton(
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
             Column(
-                modifier = Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 SkeletonLine(widthFraction = 0.9f)
                 SkeletonLine(widthFraction = 0.6f)
