@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:name="handle"
+        android:pathData="M62,62 L73,73"
+        android:strokeWidth="7"
+        android:strokeColor="#FFC93C"
+        android:strokeLineCap="round" />
+    <path
+        android:name="lens"
+        android:fillColor="#FFFFFF"
+        android:pathData="M33.75,51 a17.25,17.25 0 1,0 34.5,0 a17.25,17.25 0 1,0 -34.5,0 z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFC93C" />
+    <path
+        android:name="fork"
+        android:pathData="M42.5,42 v4.5 a3.5,3.5 0 0,0 7,0 V42 M46,42 v18"
+        android:strokeWidth="2.4"
+        android:strokeColor="@color/launcher_background"
+        android:strokeLineCap="round" />
+    <path
+        android:name="knife"
+        android:fillColor="@color/launcher_background"
+        android:pathData="M56,60 V42 c3.5,1.5 4.5,6 4.5,10 H56"
+        android:strokeWidth="2.2"
+        android:strokeColor="@color/launcher_background"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
