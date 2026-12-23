@@ -32,6 +32,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -49,6 +50,7 @@ fun SmartSearchDialog(
 ) {
     var text by rememberSaveable { mutableStateOf(initialText) }
     val canSubmit = text.isNotBlank() && !uiState.isInterpreting
+    val notUnderstoodMessage = stringResource(R.string.smart_search_not_understood)
     val isNotUnderstood = uiState.notUnderstood != null && uiState.notUnderstood == text.trim()
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -65,6 +67,7 @@ fun SmartSearchDialog(
                     onValueChange = { text = it },
                     modifier = Modifier
                         .fillMaxWidth()
+                        .semantics { if (isNotUnderstood) error(notUnderstoodMessage) }
                         .onPreviewKeyEvent { event ->
                             val isEnter = event.key == Key.Enter
                             if (isEnter && event.type == KeyEventType.KeyDown && canSubmit) onSubmit(text)
@@ -73,7 +76,7 @@ fun SmartSearchDialog(
                     enabled = !uiState.isInterpreting,
                     label = { Text(text = stringResource(R.string.smart_search_label)) },
                     supportingText = if (isNotUnderstood) {
-                        { Text(text = stringResource(R.string.smart_search_not_understood)) }
+                        { Text(text = notUnderstoodMessage) }
                     } else {
                         null
                     },

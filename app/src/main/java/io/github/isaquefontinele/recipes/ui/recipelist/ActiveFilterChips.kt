@@ -3,17 +3,11 @@ package io.github.isaquefontinele.recipes.ui.recipelist
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Icon
-import androidx.compose.material3.InputChip
-import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,18 +30,10 @@ fun ActiveFilterChips(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(items = query.activeFilters(), key = { it.key }) { filter ->
-            InputChip(
-                selected = true,
-                onClick = { onQueryChange(filter.queryWithoutIt) },
-                label = { Text(text = filter.label()) },
+            RemovableChip(
+                label = filter.label(),
+                onRemove = { onQueryChange(filter.queryWithoutIt) },
                 modifier = Modifier.animateItem(),
-                trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_close),
-                        contentDescription = stringResource(R.string.filter_remove),
-                        modifier = Modifier.size(InputChipDefaults.IconSize),
-                    )
-                },
             )
         }
     }

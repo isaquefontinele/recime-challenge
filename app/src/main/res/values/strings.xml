@@ -5,6 +5,7 @@
     <string name="action_cancel">Cancel</string>
     <string name="action_retry">Try again</string>
 
+    <string name="search_label">Search recipes</string>
     <string name="search_placeholder">Dish or ingredient</string>
     <string name="search_clear">Clear search</string>
 
@@ -50,6 +51,7 @@
     <string name="filter_chip_exclude">No %1$s</string>
     <string name="filter_chip_instructions">Steps: “%1$s”</string>
 
+    <string name="recipes_title_with_count">%1$s, %2$d shown</string>
     <string name="recipes_loading">Loading recipes</string>
     <string name="recipes_empty_title">No recipes found</string>
     <string name="recipes_empty_message">There is nothing to show here right now.</string>
@@ -80,6 +82,11 @@
     <string name="recipe_gluten_free">Gluten free</string>
     <string name="recipe_dairy_free">Dairy free</string>
     <string name="recipe_total_time">%1$d min</string>
+    <plurals name="recipe_total_time_description">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <string name="recipe_step_number">Step %1$d</string>
     <plurals name="recipe_servings">
         <item quantity="one">%1$d serving</item>
         <item quantity="other">%1$d servings</item>

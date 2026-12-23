@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
 internal val Blue10 = Color(0xFF001B3F)
 internal val Blue20 = Color(0xFF002F65)
 internal val Blue30 = Color(0xFF00468F)
-internal val Blue40 = Color(0xFF2F6FD0)
+internal val Blue40 = Color(0xFF2560B8)
 internal val Blue80 = Color(0xFFA9C7FF)
 internal val Blue90 = Color(0xFFD7E3FF)
 

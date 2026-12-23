@@ -6,13 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.InputChip
-import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -72,18 +69,7 @@ fun IngredientFilter(
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ingredients.forEach { ingredient ->
-                InputChip(
-                    selected = true,
-                    onClick = { onRemove(ingredient) },
-                    label = { Text(text = ingredient) },
-                    trailingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_close),
-                            contentDescription = stringResource(R.string.filter_remove),
-                            modifier = Modifier.size(InputChipDefaults.IconSize),
-                        )
-                    },
-                )
+                RemovableChip(label = ingredient, onRemove = { onRemove(ingredient) })
             }
         }
     }

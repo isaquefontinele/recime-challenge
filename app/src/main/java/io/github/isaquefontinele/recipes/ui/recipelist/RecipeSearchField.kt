@@ -47,7 +47,10 @@ fun RecipeSearchField(
             )
         },
         leadingIcon = {
-            Icon(painter = painterResource(R.drawable.ic_search), contentDescription = null)
+            Icon(
+                painter = painterResource(R.drawable.ic_search),
+                contentDescription = stringResource(R.string.search_label),
+            )
         },
         trailingIcon = {
             Row {

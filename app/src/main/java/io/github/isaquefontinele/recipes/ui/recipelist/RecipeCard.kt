@@ -1,6 +1,7 @@
 package io.github.isaquefontinele.recipes.ui.recipelist
 
 import android.content.res.Configuration
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,8 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -43,9 +45,10 @@ fun RecipeCard(
     onFavoriteToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val description = recipe.cardDescription()
     Card(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.semantics { contentDescription = description },
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
@@ -60,10 +63,11 @@ fun RecipeCard(
             )
             if (recipe.isVegetarian) {
                 VegetarianBadge(
-                    isVegan = recipe.isVegan,
+                    label = stringResource(recipe.vegetarianLabel),
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(start = 8.dp, top = 8.dp, end = 32.dp),
+                        .padding(start = 8.dp, top = 8.dp, end = 32.dp)
+                        .semantics { hideFromAccessibility() },
                 )
             }
             PhotoFavoriteButton(
@@ -74,7 +78,9 @@ fun RecipeCard(
             )
         }
         Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier
+                .padding(horizontal = 12.dp, vertical = 10.dp)
+                .semantics { hideFromAccessibility() },
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
@@ -92,15 +98,23 @@ fun RecipeCard(
 @Composable
 internal fun recipeCardBorder() = BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
 
+/** Read as a whole, title first, even when only part of the card is on screen. */
+@Composable
+private fun Recipe.cardDescription(): String = listOfNotNull(
+    title,
+    if (isVegetarian) stringResource(vegetarianLabel) else null,
+    pluralStringResource(R.plurals.recipe_servings, servings, servings),
+    totalTimeMinutes?.let { pluralStringResource(R.plurals.recipe_total_time_description, it, it) },
+).joinToString()
+
+@get:StringRes
+private val Recipe.vegetarianLabel: Int
+    get() = if (isVegan) R.string.recipe_vegan else R.string.recipe_vegetarian
+
 @Composable
 private fun RecipeMetadata(recipe: Recipe) {
-    val servingsDescription = pluralStringResource(R.plurals.recipe_servings, recipe.servings, recipe.servings)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        IconLabel(
-            icon = R.drawable.ic_group,
-            text = recipe.servings.toString(),
-            modifier = Modifier.clearAndSetSemantics { contentDescription = servingsDescription },
-        )
+        IconLabel(icon = R.drawable.ic_group, text = recipe.servings.toString())
         recipe.totalTimeMinutes?.let { minutes ->
             IconLabel(
                 icon = R.drawable.ic_schedule,
@@ -112,7 +126,7 @@ private fun RecipeMetadata(recipe: Recipe) {
 
 @Composable
 private fun VegetarianBadge(
-    isVegan: Boolean,
+    label: String,
     modifier: Modifier = Modifier,
 ) {
     Surface(
@@ -122,7 +136,7 @@ private fun VegetarianBadge(
     ) {
         IconLabel(
             icon = R.drawable.ic_eco,
-            text = stringResource(if (isVegan) R.string.recipe_vegan else R.string.recipe_vegetarian),
+            text = label,
             color = MaterialTheme.colorScheme.onTertiaryContainer,
             maxLines = 1,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),

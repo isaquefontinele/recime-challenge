@@ -36,7 +36,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
@@ -147,7 +151,8 @@ private fun RecipeFilterContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = SheetPadding)
-                .heightIn(min = 48.dp),
+                .heightIn(min = 48.dp)
+                .semantics { if (resultCount != null) liveRegion = LiveRegionMode.Polite },
         ) {
             Text(text = showResultsLabel(resultCount))
         }
@@ -207,6 +212,7 @@ private fun ServingsFilter(selected: IntRange?, onSelect: (IntRange?) -> Unit) {
                     selected = option.range == selected,
                     onClick = { onSelect(option.range) },
                     label = { Text(text = stringResource(option.label)) },
+                    modifier = Modifier.semantics { role = Role.RadioButton },
                 )
             }
         }

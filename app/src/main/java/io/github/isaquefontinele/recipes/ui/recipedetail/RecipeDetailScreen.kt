@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -39,9 +39,13 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -86,11 +90,18 @@ fun RecipeDetailScreen(
     modifier: Modifier = Modifier,
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val screenTitle = (uiState as? RecipeDetailUiState.Success)?.recipe?.title
     Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            .semantics { if (screenTitle != null) paneTitle = screenTitle },
         topBar = {
             TopAppBar(
                 title = {},
+                modifier = Modifier.semantics {
+                    isTraversalGroup = true
+                    traversalIndex = -1f
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -160,11 +171,21 @@ private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues) {
                     .widthIn(max = 1000.dp),
                 horizontalArrangement = Arrangement.spacedBy(32.dp),
             ) {
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                    RecipePhoto(recipe, modifier = Modifier.clip(MaterialTheme.shapes.large))
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { isTraversalGroup = true },
+                    verticalArrangement = Arrangement.spacedBy(24.dp),
+                ) {
                     RecipeHeader(recipe)
+                    RecipePhoto(recipe, modifier = Modifier.clip(MaterialTheme.shapes.large))
                 }
-                RecipeSteps(recipe, modifier = Modifier.weight(1f))
+                RecipeSteps(
+                    recipe = recipe,
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { isTraversalGroup = true },
+                )
             }
         }
     }
@@ -207,9 +228,11 @@ private fun RecipeHeader(recipe: Recipe, modifier: Modifier = Modifier) {
                 text = pluralStringResource(R.plurals.recipe_servings, recipe.servings, recipe.servings),
             )
             recipe.totalTimeMinutes?.let { minutes ->
+                val description = pluralStringResource(R.plurals.recipe_total_time_description, minutes, minutes)
                 IconLabel(
                     icon = R.drawable.ic_schedule,
                     text = stringResource(R.string.recipe_total_time, minutes),
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = description },
                 )
             }
         }
@@ -289,10 +312,12 @@ private fun InstructionsSection(instructions: List<String>) {
 
 @Composable
 private fun StepNumber(number: Int) {
+    val description = stringResource(R.string.recipe_step_number, number)
     Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
-        Box(modifier = Modifier.size(32.dp), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp), contentAlignment = Alignment.Center) {
             Text(
                 text = number.toString(),
+                modifier = Modifier.clearAndSetSemantics { contentDescription = description },
                 style = MaterialTheme.typography.labelLarge,
                 textAlign = TextAlign.Center,
             )

@@ -45,12 +45,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -122,6 +129,7 @@ fun RecipeListScreen(
                 onFiltersClick = { isFilterSheetOpen = true },
                 showFavoritesOnly = uiState.showFavoritesOnly,
                 onShowFavoritesOnlyChange = onShowFavoritesOnlyChange,
+                shownCount = uiState.visibleRecipes.size,
                 isRefreshing = uiState.isRefreshing,
                 isContentUnderneath = gridState.canScrollBackward,
             )
@@ -187,6 +195,7 @@ private fun RecipeListTopBar(
     onFiltersClick: () -> Unit,
     showFavoritesOnly: Boolean,
     onShowFavoritesOnlyChange: (Boolean) -> Unit,
+    shownCount: Int,
     isRefreshing: Boolean,
     isContentUnderneath: Boolean,
 ) {
@@ -198,7 +207,15 @@ private fun RecipeListTopBar(
         },
         label = "topBarContainerColor",
     )
-    Box(modifier = Modifier.background(containerColor)) {
+    Box(
+        modifier = Modifier
+            .background(containerColor)
+            // The list runs behind the bar, so screen readers would otherwise read it before the search.
+            .semantics {
+                isTraversalGroup = true
+                traversalIndex = -1f
+            },
+    ) {
         Column(
             modifier = Modifier.windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
@@ -206,9 +223,9 @@ private fun RecipeListTopBar(
         ) {
             TopAppBar(
                 title = {
-                    Text(
+                    ScreenTitle(
                         text = stringResource(if (showFavoritesOnly) R.string.favorites_title else R.string.app_name),
-                        style = MaterialTheme.typography.headlineMedium,
+                        shownCount = shownCount,
                     )
                 },
                 actions = {
@@ -242,14 +259,35 @@ private fun RecipeListTopBar(
             }
         }
         if (isRefreshing) {
+            val loadingDescription = stringResource(R.string.recipes_loading)
             LinearProgressIndicator(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .semantics { contentDescription = loadingDescription },
                 trackColor = Color.Transparent,
             )
         }
     }
+}
+
+/** Sighted users see the list change; screen readers hear how many recipes are left. */
+@Composable
+private fun ScreenTitle(text: String, shownCount: Int) {
+    val description = if (shownCount > 0) {
+        stringResource(R.string.recipes_title_with_count, text, shownCount)
+    } else {
+        text
+    }
+    Text(
+        text = text,
+        modifier = Modifier.semantics {
+            heading()
+            contentDescription = description
+            if (shownCount > 0) liveRegion = LiveRegionMode.Polite
+        },
+        style = MaterialTheme.typography.headlineMedium,
+    )
 }
 
 @Composable
@@ -360,8 +398,9 @@ private fun RecipeGrid(
     content: LazyGridScope.() -> Unit,
 ) {
     val layoutDirection = LocalLayoutDirection.current
+    val hasLargeText = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 150.dp),
+        columns = GridCells.Adaptive(minSize = if (hasLargeText) 240.dp else 150.dp),
         modifier = modifier.fillMaxSize(),
         state = state,
         userScrollEnabled = userScrollEnabled,
@@ -378,10 +417,12 @@ private fun RecipeGrid(
 }
 
 private const val SKELETON_COUNT = 12
+private const val LARGE_FONT_SCALE = 1.5f
 
 @Preview(name = "Phone")
 @Preview(name = "Phone, dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(name = "Tablet", widthDp = 840, heightDp = 600)
+@Preview(name = "Large text", fontScale = 2f)
 @Composable
 private fun RecipeListScreenPreview() {
     RecipeListPreview(
