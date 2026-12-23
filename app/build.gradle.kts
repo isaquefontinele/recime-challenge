@@ -61,6 +61,14 @@ kotlin {
     jvmToolchain(17)
 }
 
+// The accessibility checks bring other versions of these two; keep the ones the app already uses.
+configurations.matching { it.name == "debugAndroidTestRuntimeClasspath" }.configureEach {
+    resolutionStrategy.force(
+        "com.google.guava:listenablefuture:1.0",
+        "androidx.concurrent:concurrent-futures:1.1.0",
+    )
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -89,6 +97,7 @@ dependencies {
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.compose.ui.test.junit4.accessibility)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)
     debugImplementation(libs.compose.ui.test.manifest)

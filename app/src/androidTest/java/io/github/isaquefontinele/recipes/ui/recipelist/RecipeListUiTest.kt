@@ -2,11 +2,16 @@
 
 package io.github.isaquefontinele.recipes.ui.recipelist
 
+import android.os.Build
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -42,6 +47,8 @@ class RecipeListUiTest {
 
     @Before
     fun openRecipeList() {
+        // Every action also checks labels and touch targets. Needs Android 14.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) compose.enableAccessibilityChecks()
         val api = AssetRecipeApi(
             assets = InstrumentationRegistry.getInstrumentation().targetContext.assets,
             json = Json { ignoreUnknownKeys = true },
@@ -86,6 +93,17 @@ class RecipeListUiTest {
 
         compose.onNode(chip("Vegan")).performClick()
         waitForText("Greek Salad")
+    }
+
+    @Test
+    fun resultCountIsReadOutWhileSearching() {
+        val title = compose.onNode(hasText("Recipes") and SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion))
+        title.assertContentDescriptionEquals("Recipes, 20 shown")
+
+        compose.onNode(hasSetTextAction()).performTextInput("soup")
+        waitForTextToDisappear("Greek Salad")
+
+        title.assertContentDescriptionEquals("Recipes, 1 shown")
     }
 
     @Test
