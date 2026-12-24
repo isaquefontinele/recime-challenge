@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- The shape is clipped on both sides of the slash to leave a gap next to it. -->
+    <group>
+        <clip-path android:pathData="M3.4,0L24,20.6V0z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M9,2h6v2.2H9zM9.4,5.4h5.2c0.2,1.6 2.4,2.8 2.4,5.6v9c0,1.1 -0.9,2 -2,2H9c-1.1,0 -2,-0.9 -2,-2v-9c0,-2.8 2.2,-4 2.4,-5.6z" />
+    </group>
+    <group>
+        <clip-path android:pathData="M0,1.4L22.6,24H0z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M9,2h6v2.2H9zM9.4,5.4h5.2c0.2,1.6 2.4,2.8 2.4,5.6v9c0,1.1 -0.9,2 -2,2H9c-1.1,0 -2,-0.9 -2,-2v-9c0,-2.8 2.2,-4 2.4,-5.6z" />
+    </group>
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4.4,3L3,4.4 19.6,21 21,19.6z" />
+</vector>

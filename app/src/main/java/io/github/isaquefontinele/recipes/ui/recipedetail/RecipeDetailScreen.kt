@@ -1,6 +1,7 @@
 package io.github.isaquefontinele.recipes.ui.recipedetail
 
 import android.content.res.Configuration
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
@@ -11,12 +12,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.sizeIn
@@ -77,6 +81,7 @@ import io.github.isaquefontinele.recipes.ui.components.FavoriteButton
 import io.github.isaquefontinele.recipes.ui.components.IconLabel
 import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
+import io.github.isaquefontinele.recipes.ui.components.icon
 import io.github.isaquefontinele.recipes.ui.components.label
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
@@ -298,22 +303,47 @@ private fun RecipeHeader(recipe: Recipe, titleModifier: Modifier, modifier: Modi
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            IconLabel(
+        Row(
+            modifier = Modifier.height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            val tileModifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+            InfoTile(
                 icon = R.drawable.ic_group,
                 text = pluralStringResource(R.plurals.recipe_servings, recipe.servings, recipe.servings),
+                modifier = tileModifier,
             )
             recipe.totalTimeMinutes?.let { minutes ->
                 val description = pluralStringResource(R.plurals.recipe_total_time_description, minutes, minutes)
-                IconLabel(
+                InfoTile(
                     icon = R.drawable.ic_schedule,
                     text = stringResource(R.string.recipe_total_time, minutes),
-                    modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+                    modifier = tileModifier.clearAndSetSemantics { contentDescription = description },
                 )
             }
         }
         if (recipe.dietaryAttributes.isNotEmpty()) {
             DietaryAttributes(recipe.dietaryAttributes)
+        }
+    }
+}
+
+@Composable
+private fun InfoTile(@DrawableRes icon: Int, text: String, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        ) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(text = text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
         }
     }
 }
@@ -326,9 +356,10 @@ private fun DietaryAttributes(attributes: Set<DietaryAttribute>) {
     ) {
         attributes.sorted().forEach { attribute ->
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
-                Text(
+                IconLabel(
+                    icon = attribute.icon,
                     text = stringResource(attribute.label),
-                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
