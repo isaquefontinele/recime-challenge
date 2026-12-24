@@ -216,7 +216,7 @@ private val RecipeListUiState.contentType: ContentType
         else -> ContentType.RECIPES
     }
 
-/** A new search starts at the top. A rotation, or removing a favourite, keeps the position. */
+/** A new search starts at the top. A rotation, or removing a favorite, keeps the position. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ScrollToTopOnNewResults(
@@ -529,7 +529,7 @@ private fun RecipeListEmptyPreview() {
     RecipeListPreview(RecipeListUiState(query = RecipeQuery(text = "sushi"), isLoading = false))
 }
 
-@Preview(name = "No favourites")
+@Preview(name = "No favorites")
 @Composable
 private fun RecipeListNoFavoritesPreview() {
     RecipeListPreview(

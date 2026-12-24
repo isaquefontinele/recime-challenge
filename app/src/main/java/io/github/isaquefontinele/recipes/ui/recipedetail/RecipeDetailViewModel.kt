@@ -43,7 +43,7 @@ class RecipeDetailViewModel @AssistedInject constructor(
         loadJob = viewModelScope.launch {
             repository.getRecipe(recipeId)
                 .onSuccess { recipe ->
-                    // Doesn't wait for the favourites: the photo must be there when the screen opens.
+                    // Doesn't wait for the favorites: the photo must be there when the screen opens.
                     _uiState.value = RecipeDetailUiState.Success(recipe, isFavorite = false)
                     favoritesRepository.favoriteIds.collect { ids ->
                         _uiState.value = RecipeDetailUiState.Success(recipe, isFavorite = recipeId in ids)

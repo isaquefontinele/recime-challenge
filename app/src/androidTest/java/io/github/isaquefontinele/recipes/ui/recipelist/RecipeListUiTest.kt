@@ -129,14 +129,14 @@ class RecipeListUiTest {
 
     @Test
     fun savedRecipesCanBeShownOnTheirOwn() {
-        compose.onNodeWithContentDescription("Favourite: Greek Salad").performClick()
-        compose.onNodeWithContentDescription("Show favourites only").performClick()
+        compose.onNodeWithContentDescription("Favorite: Greek Salad").performClick()
+        compose.onNodeWithContentDescription("Show favorites only").performClick()
 
         waitForTextToDisappear("Creamy Pumpkin Risotto")
         compose.onNodeWithText("Greek Salad").assertIsDisplayed()
 
-        compose.onNodeWithContentDescription("Favourite: Greek Salad").performClick()
-        waitForText("No favourites yet")
+        compose.onNodeWithContentDescription("Favorite: Greek Salad").performClick()
+        waitForText("No favorites yet")
 
         compose.onNodeWithText("Show all recipes").performClick()
         waitForText("Creamy Pumpkin Risotto")

@@ -17,7 +17,7 @@ class FallbackQueryInterpreter(
         try {
             withTimeout(PRIMARY_TIMEOUT) { primary.interpret(sentence) }
         } catch (e: Exception) {
-            // A cancelled search must stop here instead of running the fallback.
+            // A canceled search must stop here instead of running the fallback.
             currentCoroutineContext().ensureActive()
             Log.w("QueryInterpreter", "Falling back to the rule-based interpreter", e)
             fallback.interpret(sentence)

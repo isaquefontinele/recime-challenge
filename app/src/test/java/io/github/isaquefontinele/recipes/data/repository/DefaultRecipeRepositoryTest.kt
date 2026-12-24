@@ -109,7 +109,7 @@ class DefaultRecipeRepositoryTest {
 
     @Test(expected = CancellationException::class)
     fun `cancellation is rethrown instead of wrapped`() = runTest {
-        api.failure = CancellationException("cancelled")
+        api.failure = CancellationException("canceled")
         repository.searchRecipes()
     }
 }

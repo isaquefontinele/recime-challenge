@@ -264,7 +264,7 @@ class RecipeListViewModelTest {
     }
 
     @Test
-    fun `favourites can be toggled and do not search again`() = runTest {
+    fun `favorites can be toggled and do not search again`() = runTest {
         favorites.toggle("salad")
         val viewModel = createViewModel()
         advanceUntilIdle()
@@ -280,7 +280,7 @@ class RecipeListViewModelTest {
     }
 
     @Test
-    fun `showing favourites only works together with the search`() = runTest {
+    fun `showing favorites only works together with the search`() = runTest {
         favorites.toggle("salad")
         val viewModel = createViewModel()
         viewModel.onShowFavoritesOnlyChange(true)
@@ -297,7 +297,7 @@ class RecipeListViewModelTest {
     }
 
     @Test
-    fun `removing the last favourite leaves the favourites empty`() = runTest {
+    fun `removing the last favorite leaves the favorites empty`() = runTest {
         favorites.toggle("salad")
         val viewModel = createViewModel()
         viewModel.onShowFavoritesOnlyChange(true)

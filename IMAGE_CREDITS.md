@@ -1,8 +1,8 @@
 # Image credits
 
-The recipe photos in `app/src/main/assets/images` come from [Wikimedia Commons](https://commons.wikimedia.org). Each one was cropped to 4:3, resized and converted to WebP. The adapted versions of CC BY-SA photos are shared under the same licence as the original.
+The recipe photos in `app/src/main/assets/images` come from [Wikimedia Commons](https://commons.wikimedia.org). Each one was cropped to 4:3, resized and converted to WebP. The adapted versions of CC BY-SA photos are shared under the same license as the original.
 
-| Recipe | Photo | Author | Licence |
+| Recipe | Photo | Author | License |
 |---|---|---|---|
 | Creamy Pumpkin Risotto | [Kürbisrisotto mit karamellisierten Walnüssen (6312769345)](https://commons.wikimedia.org/wiki/File:K%C3%BCrbisrisotto_mit_karamellisierten_Waln%C3%BCssen_%286312769345%29.jpg) | Katrin Gilger | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Greek Salad | [Flickr - cyclonebill - Græsk salat](https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg) | cyclonebill | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |

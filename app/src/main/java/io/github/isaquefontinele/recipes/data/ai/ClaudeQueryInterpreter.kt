@@ -27,7 +27,7 @@ class ClaudeQueryInterpreter @Inject constructor(
 ) : QueryInterpreter {
 
     override suspend fun interpret(sentence: String): RecipeQuery = withContext(ioDispatcher) {
-        // The blocking client cannot be cancelled while it looks up the host name.
+        // The blocking client cannot be canceled while it looks up the host name.
         val message = client.get().async().messages().create(request(sentence)).await()
         val stopReason = message.stopReason().orElse(null)
         // Any other stop reason (refusal, token limit, schema mismatch) can carry incomplete JSON.

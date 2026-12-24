@@ -51,7 +51,7 @@ class FallbackQueryInterpreterTest {
     }
 
     @Test
-    fun `cancelling does not trigger the fallback`() = runTest {
+    fun `canceling does not trigger the fallback`() = runTest {
         val primary = FakeInterpreter {
             try {
                 awaitCancellation()

@@ -21,7 +21,7 @@ class LocalFavoritesRepository @Inject constructor(
     override val favoriteIds: Flow<Set<String>> = dataStore.data
         .catch { e ->
             if (e !is IOException) throw e
-            Log.w(TAG, "Could not read the favourites", e)
+            Log.w(TAG, "Could not read the favorites", e)
             emit(emptyPreferences())
         }
         .map { it[FAVORITE_IDS].orEmpty() }
@@ -35,7 +35,7 @@ class LocalFavoritesRepository @Inject constructor(
             }
         } catch (e: IOException) {
             // The UI shows what is stored, so a failed write leaves the button as it was.
-            Log.w(TAG, "Could not save the favourite", e)
+            Log.w(TAG, "Could not save the favorite", e)
         }
     }
 

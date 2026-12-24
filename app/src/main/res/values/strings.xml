@@ -64,13 +64,13 @@
     <string name="error_invalid_data">We received recipes we couldn\'t read. Try again in a moment.</string>
     <string name="error_unknown">Something unexpected happened. Try again.</string>
 
-    <string name="favorites_title">Favourites</string>
-    <string name="favorites_show_only">Show favourites only</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_show_only">Show favorites only</string>
     <string name="favorites_show_all">Show all recipes</string>
-    <string name="favorites_empty_title">No favourites yet</string>
+    <string name="favorites_empty_title">No favorites yet</string>
     <string name="favorites_empty_message">Tap the bookmark on a recipe to keep it here.</string>
-    <string name="favorites_no_match_message">None of your favourites match this search.</string>
-    <string name="favorite_recipe">Favourite: %1$s</string>
+    <string name="favorites_no_match_message">None of your favorites match this search.</string>
+    <string name="favorite_recipe">Favorite: %1$s</string>
 
     <string name="recipe_loading">Loading recipe</string>
     <string name="recipe_error_title">Couldn\'t load this recipe</string>

@@ -44,7 +44,7 @@ class LocalFavoritesRepositoryTest {
     }
 
     @Test
-    fun `favourites are still there after the app restarts`() = runTest {
+    fun `favorites are still there after the app restarts`() = runTest {
         val firstRun = Job()
         createRepository(backgroundScope.coroutineContext + firstRun).toggle("soup")
         firstRun.cancelAndJoin()

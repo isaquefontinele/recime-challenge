@@ -60,7 +60,7 @@ class RecipeDetailViewModelTest {
     }
 
     @Test
-    fun `the bookmark follows the stored favourites`() = runTest {
+    fun `the bookmark follows the stored favorites`() = runTest {
         val viewModel = RecipeDetailViewModel("soup", repository, favorites)
         advanceUntilIdle()
 

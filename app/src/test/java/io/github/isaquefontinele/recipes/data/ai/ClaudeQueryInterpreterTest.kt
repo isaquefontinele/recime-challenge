@@ -107,7 +107,7 @@ class ClaudeQueryInterpreterTest {
     }
 
     @Test
-    fun `cancelling does not wait for the server`() {
+    fun `canceling does not wait for the server`() {
         server.enqueue(MockResponse().setHeadersDelay(3, TimeUnit.SECONDS))
 
         val elapsed = measureTime {

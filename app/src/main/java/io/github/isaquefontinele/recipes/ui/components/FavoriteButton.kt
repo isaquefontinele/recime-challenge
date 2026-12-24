@@ -62,7 +62,7 @@ fun PhotoFavoriteButton(
         isFavorite = isFavorite,
         onToggle = onToggle,
         modifier = modifier,
-        // Closer to the corner than the centre of the 48dp touch target.
+        // Closer to the corner than the center of the 48dp touch target.
         contentModifier = Modifier.offset(x = 4.dp, y = (-4).dp),
     ) {
         Icon(
