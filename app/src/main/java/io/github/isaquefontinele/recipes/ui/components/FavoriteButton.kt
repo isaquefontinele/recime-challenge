@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -23,8 +24,17 @@ fun FavoriteButton(
     recipeTitle: String,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    containerColor: Color = Color.Transparent,
 ) {
-    IconToggleButton(checked = isFavorite, onCheckedChange = { onToggle() }, modifier = modifier) {
+    IconToggleButton(
+        checked = isFavorite,
+        onCheckedChange = { onToggle() },
+        modifier = modifier,
+        colors = IconButtonDefaults.iconToggleButtonColors(
+            containerColor = containerColor,
+            checkedContainerColor = containerColor,
+        ),
+    ) {
         Icon(
             painter = painterResource(if (isFavorite) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
             contentDescription = stringResource(R.string.favorite_recipe, recipeTitle),

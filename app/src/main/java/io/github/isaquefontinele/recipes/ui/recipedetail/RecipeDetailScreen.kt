@@ -1,6 +1,11 @@
 package io.github.isaquefontinele.recipes.ui.recipedetail
 
 import android.content.res.Configuration
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,6 +29,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -31,11 +37,21 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -47,6 +63,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -89,38 +106,25 @@ fun RecipeDetailScreen(
     onFavoriteToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    val screenTitle = (uiState as? RecipeDetailUiState.Success)?.recipe?.title
+    val recipe = (uiState as? RecipeDetailUiState.Success)?.recipe
+    val barScroll = remember { DetailBarScroll() }
     Scaffold(
-        modifier = modifier
-            .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .semantics { if (screenTitle != null) paneTitle = screenTitle },
+        modifier = modifier.semantics { if (recipe != null) paneTitle = recipe.title },
         topBar = {
-            TopAppBar(
-                title = {},
-                modifier = Modifier.semantics {
-                    isTraversalGroup = true
-                    traversalIndex = -1f
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
-                },
-                actions = {
-                    if (uiState is RecipeDetailUiState.Success) {
-                        FavoriteButton(
-                            isFavorite = uiState.isFavorite,
-                            recipeTitle = uiState.recipe.title,
-                            onToggle = onFavoriteToggle,
-                        )
-                    }
-                },
-                scrollBehavior = scrollBehavior,
-            )
+            RecipeDetailTopBar(
+                title = recipe?.title.orEmpty(),
+                scroll = barScroll,
+                onBack = onBack,
+            ) { buttonColor ->
+                if (uiState is RecipeDetailUiState.Success) {
+                    FavoriteButton(
+                        isFavorite = uiState.isFavorite,
+                        recipeTitle = uiState.recipe.title,
+                        onToggle = onFavoriteToggle,
+                        containerColor = buttonColor,
+                    )
+                }
+            }
         },
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
@@ -135,9 +139,72 @@ fun RecipeDetailScreen(
             is RecipeDetailUiState.Success -> RecipeContent(
                 recipe = uiState.recipe,
                 contentPadding = innerPadding,
+                barScroll = barScroll,
             )
         }
     }
+}
+
+/** Where the content is, in pixels from the top of the screen, so the bar knows what is behind it. */
+@Stable
+private class DetailBarScroll {
+    var heroBottom by mutableFloatStateOf(Float.POSITIVE_INFINITY)
+    var titleBottom by mutableFloatStateOf(Float.POSITIVE_INFINITY)
+}
+
+/** Clear while the photo is behind it. Turns solid, and shows the title, once they scroll away. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RecipeDetailTopBar(
+    title: String,
+    scroll: DetailBarScroll,
+    onBack: () -> Unit,
+    actions: @Composable (buttonColor: Color) -> Unit,
+) {
+    var barHeight by remember { mutableIntStateOf(0) }
+    val isSolid by remember { derivedStateOf { scroll.heroBottom < barHeight - 1 } }
+    val isTitleVisible by remember { derivedStateOf { scroll.titleBottom < barHeight } }
+    val colors = MaterialTheme.colorScheme
+    val barColor by animateColorAsState(
+        targetValue = colors.surfaceContainer.copy(alpha = if (isSolid) 1f else 0f),
+        label = "barColor",
+    )
+    val buttonColor by animateColorAsState(
+        targetValue = colors.surface.copy(alpha = if (isSolid) 0f else 0.85f),
+        label = "buttonColor",
+    )
+    TopAppBar(
+        title = {
+            AnimatedVisibility(visible = isTitleVisible, enter = fadeIn(), exit = fadeOut()) {
+                Text(
+                    text = title,
+                    // The screen is already announced with this title.
+                    modifier = Modifier.clearAndSetSemantics {},
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        modifier = Modifier
+            .onSizeChanged { barHeight = it.height }
+            // Keeps the status bar icons readable on any photo.
+            .background(Brush.verticalGradient(listOf(colors.surface.copy(alpha = 0.8f), Color.Transparent)))
+            .semantics {
+                isTraversalGroup = true
+                traversalIndex = -1f
+            },
+        navigationIcon = {
+            IconButton(onClick = onBack, colors = IconButtonDefaults.iconButtonColors(containerColor = buttonColor)) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    contentDescription = stringResource(R.string.action_back),
+                )
+            }
+        },
+        actions = { actions(buttonColor) },
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = barColor),
+    )
 }
 
 @Composable
@@ -149,26 +216,35 @@ private fun LoadingState(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues) {
+private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues, barScroll: DetailBarScroll) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(contentPadding)
-            .padding(bottom = 32.dp),
+            .verticalScroll(rememberScrollState()),
         contentAlignment = Alignment.TopCenter,
     ) {
+        val titleModifier = Modifier.onGloballyPositioned { barScroll.titleBottom = it.positionInRoot().y + it.size.height }
         if (maxWidth < TWO_PANE_MIN_WIDTH) {
-            Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                RecipePhoto(recipe)
-                RecipeHeader(recipe, modifier = Modifier.padding(horizontal = 16.dp))
+            Column(
+                modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding() + 32.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp),
+            ) {
+                RecipePhoto(
+                    recipe = recipe,
+                    modifier = Modifier.onGloballyPositioned {
+                        barScroll.heroBottom = it.positionInRoot().y + it.size.height
+                    },
+                )
+                RecipeHeader(recipe, titleModifier, modifier = Modifier.padding(horizontal = 16.dp))
                 RecipeSteps(recipe, modifier = Modifier.padding(horizontal = 16.dp))
             }
         } else {
             Row(
                 modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .widthIn(max = 1000.dp),
+                    .padding(contentPadding)
+                    .padding(start = 16.dp, end = 16.dp, bottom = 32.dp)
+                    .widthIn(max = 1000.dp)
+                    .onGloballyPositioned { barScroll.heroBottom = it.positionInRoot().y },
                 horizontalArrangement = Arrangement.spacedBy(32.dp),
             ) {
                 Column(
@@ -177,7 +253,7 @@ private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues) {
                         .semantics { isTraversalGroup = true },
                     verticalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
-                    RecipeHeader(recipe)
+                    RecipeHeader(recipe, titleModifier)
                     RecipePhoto(recipe, modifier = Modifier.clip(MaterialTheme.shapes.large))
                 }
                 RecipeSteps(
@@ -210,12 +286,12 @@ private fun RecipeSteps(recipe: Recipe, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun RecipeHeader(recipe: Recipe, modifier: Modifier = Modifier) {
+private fun RecipeHeader(recipe: Recipe, titleModifier: Modifier, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             text = recipe.title,
             style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.semantics { heading() },
+            modifier = titleModifier.semantics { heading() },
         )
         Text(
             text = recipe.description,
