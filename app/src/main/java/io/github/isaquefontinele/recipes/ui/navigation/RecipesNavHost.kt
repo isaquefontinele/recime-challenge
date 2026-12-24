@@ -35,6 +35,9 @@ fun RecipesNavHost(modifier: Modifier = Modifier) {
             startDestination = RecipeList,
             enterTransition = { fadeIn(tween(TRANSITION_MILLIS)) },
             exitTransition = { fadeOut(tween(TRANSITION_MILLIS)) },
+            // The default for the back gesture shrinks the details like a card, away from the moving photo.
+            predictivePopEnterTransition = { fadeIn(tween(TRANSITION_MILLIS)) },
+            predictivePopExitTransition = { fadeOut(tween(TRANSITION_MILLIS)) },
         ) {
             composable<RecipeList> {
                 ShareRecipePhotos(visibilityScope = this) {
