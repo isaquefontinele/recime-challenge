@@ -26,6 +26,7 @@ What was added on purpose, beyond the request:
 - **Search by dish or ingredient** in the search bar.
 - **AI search:** describe what you want in plain language, for example *"something vegetarian for 4, with tomato and no mushrooms"*. The app turns the sentence into the same filters you can set by hand. Without an API key, a rule-based parser takes over, so the feature degrades gracefully.
 - **Favourites:** save recipes on the device and show only those.
+- **Motion:** the photo grows from its card into the recipe, cards slide to their new place when the results change, and the list title makes room while you scroll.
 - **Accessibility:** support for TalkBack and large text, and enough contrast in both themes.
 
 ## Tech stack
@@ -110,7 +111,7 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 
 - **`RecipeApi`** is the boundary a real HTTP client (Retrofit or Ktor) would implement. `searchRecipes(SearchRecipesRequest)` accepts the same optional parameters a backend endpoint would take.
 - **`AssetRecipeApi`** plays the server. It reads `assets/recipes.json` off the main thread, adds a small simulated latency so loading states are visible, and applies the search filters.
-- **`DefaultRecipeRepository`** returns `Result` and maps failures to a sealed `RecipeError` (`NotFound`, `Unavailable`, `InvalidData`, `Unknown`). Coroutine cancellation is rethrown, never reported as an error.
+- **`DefaultRecipeRepository`** returns `Result` and maps failures to a sealed `RecipeError` (`NotFound`, `Unavailable`, `InvalidData`, `Unknown`). Coroutine cancellation is rethrown, never reported as an error. It also keeps the last search results in memory, so a recipe in the list opens at once.
 - **`LocalFavoritesRepository`** keeps the ids of favourite recipes in DataStore. The recipes themselves always come from the API.
 
 ## Key design decisions
@@ -122,6 +123,8 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 - **Search as you type.** Typing waits 300 ms before searching and each new search cancels the previous one, so an old answer can't replace a newer one. The current results stay on screen while the next ones load.
 - **The search text is Compose state; everything else is a `StateFlow`.** A text field fed by a Flow can lose characters or move the cursor.
 - **AI search only fills in filters.** The model returns structured data, never recipes, so it can't invent a dish. The filters it chose appear as chips that can be removed one by one. If the request fails, the rule-based interpreter answers instead.
+- **A listed recipe opens without a second request.** The search already returns complete recipes, and the photo has to be there from the first frame of the transition. Any other recipe, for example after Android restores the app on that screen, comes from the API.
+- **Motion explains, it doesn't decorate.** It shows where a photo came from, which cards stayed and that a tap was registered. The search bar never hides, and all animations follow the system setting that turns them off.
 - **Favourites store only ids.** The recipe data has a single source, the API, and can't go stale on the device.
 - **One module, because this is a technical challenge.** With two screens, packages are enough to separate the layers, and the project stays quick to read and build. If the app were to grow a lot, I would move to several Gradle modules or a feature-first structure, where each feature keeps its own UI, domain and data code.
 
@@ -148,7 +151,7 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 
 ## Testing
 
-- **84 unit tests** cover the matching rules, the search endpoint, error mapping, favourites, both query interpreters, the ViewModels and the text contrast of the two themes.
+- **85 unit tests** cover the matching rules, the search endpoint, error mapping, favourites, both query interpreters, the ViewModels and the text contrast of the two themes.
 - **6 UI tests** cover the search screen. On Android 14 and newer they also check labels and touch targets.
 - Composables have `@Preview`s for their main states, including dark theme and large text.
 
