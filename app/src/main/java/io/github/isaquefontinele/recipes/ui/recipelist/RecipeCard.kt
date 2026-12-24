@@ -1,7 +1,6 @@
 package io.github.isaquefontinele.recipes.ui.recipelist
 
 import android.content.res.Configuration
-import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,16 +9,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -30,10 +32,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.isaquefontinele.recipes.R
+import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.Recipe
 import io.github.isaquefontinele.recipes.ui.components.IconLabel
 import io.github.isaquefontinele.recipes.ui.components.PhotoFavoriteButton
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
+import io.github.isaquefontinele.recipes.ui.components.icon
+import io.github.isaquefontinele.recipes.ui.components.label
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
@@ -61,13 +66,12 @@ fun RecipeCard(
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f),
             )
-            if (recipe.isVegetarian) {
-                VegetarianBadge(
-                    label = stringResource(recipe.vegetarianLabel),
+            recipe.mainDiet?.let { diet ->
+                DietBadge(
+                    diet = diet,
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(start = 8.dp, top = 8.dp, end = 32.dp)
-                        .semantics { hideFromAccessibility() },
+                        .padding(8.dp),
                 )
             }
             PhotoFavoriteButton(
@@ -102,14 +106,17 @@ internal fun recipeCardBorder() = BorderStroke(width = 1.dp, color = MaterialThe
 @Composable
 private fun Recipe.cardDescription(): String = listOfNotNull(
     title,
-    if (isVegetarian) stringResource(vegetarianLabel) else null,
+    mainDiet?.let { stringResource(it.label) },
     pluralStringResource(R.plurals.recipe_servings, servings, servings),
     totalTimeMinutes?.let { pluralStringResource(R.plurals.recipe_total_time_description, it, it) },
 ).joinToString()
 
-@get:StringRes
-private val Recipe.vegetarianLabel: Int
-    get() = if (isVegan) R.string.recipe_vegan else R.string.recipe_vegetarian
+private val Recipe.mainDiet: DietaryAttribute?
+    get() = when {
+        isVegan -> DietaryAttribute.VEGAN
+        isVegetarian -> DietaryAttribute.VEGETARIAN
+        else -> null
+    }
 
 @Composable
 private fun RecipeMetadata(recipe: Recipe) {
@@ -124,22 +131,21 @@ private fun RecipeMetadata(recipe: Recipe) {
     }
 }
 
+/** Only the icon, to leave the photo clear. The card description says the diet by name. */
 @Composable
-private fun VegetarianBadge(
-    label: String,
-    modifier: Modifier = Modifier,
-) {
+private fun DietBadge(diet: DietaryAttribute, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = CircleShape,
         color = MaterialTheme.colorScheme.tertiaryContainer,
     ) {
-        IconLabel(
-            icon = R.drawable.ic_eco,
-            text = label,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            maxLines = 1,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        Icon(
+            painter = painterResource(diet.icon),
+            contentDescription = null,
+            modifier = Modifier
+                .padding(5.dp)
+                .size(18.dp),
+            tint = MaterialTheme.colorScheme.onTertiaryContainer,
         )
     }
 }
