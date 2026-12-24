@@ -37,14 +37,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.TopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -71,6 +77,7 @@ import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 import java.io.IOException
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun RecipeListRoute(
@@ -109,16 +116,13 @@ fun RecipeListScreen(
     onRecipeClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // A new search starts at the top. A rotation, or removing a favourite, keeps the position.
-    val gridState = rememberSaveable(
-        uiState.recipes,
-        uiState.showFavoritesOnly,
-        saver = LazyGridState.Saver,
-    ) { LazyGridState() }
+    val gridState = rememberLazyGridState()
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    ScrollToTopOnNewResults(uiState, gridState, scrollBehavior.state)
     var isFilterSheetOpen by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = uiState.showFavoritesOnly) { onShowFavoritesOnlyChange(false) }
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             RecipeListTopBar(
                 searchText = searchText,
@@ -132,6 +136,7 @@ fun RecipeListScreen(
                 shownCount = uiState.visibleRecipes.size,
                 isRefreshing = uiState.isRefreshing,
                 isContentUnderneath = gridState.canScrollBackward,
+                scrollBehavior = scrollBehavior,
             )
         },
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -184,6 +189,28 @@ fun RecipeListScreen(
     }
 }
 
+/** A new search starts at the top. A rotation, or removing a favourite, keeps the position. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ScrollToTopOnNewResults(
+    uiState: RecipeListUiState,
+    gridState: LazyGridState,
+    topBarState: TopAppBarState,
+) {
+    val currentState by rememberUpdatedState(uiState)
+    LaunchedEffect(gridState) {
+        snapshotFlow { currentState.recipes to currentState.showFavoritesOnly }
+            .drop(1)
+            .collect { gridState.requestScrollToItem(0) }
+    }
+    LaunchedEffect(topBarState) {
+        snapshotFlow { currentState.visibleRecipes }
+            .drop(1)
+            .collect { topBarState.heightOffset = 0f }
+    }
+}
+
+/** The title makes room for the recipes when scrolling down. The search always stays. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun RecipeListTopBar(
@@ -198,6 +225,7 @@ private fun RecipeListTopBar(
     shownCount: Int,
     isRefreshing: Boolean,
     isContentUnderneath: Boolean,
+    scrollBehavior: TopAppBarScrollBehavior,
 ) {
     val containerColor by animateColorAsState(
         targetValue = if (isContentUnderneath) {
@@ -235,7 +263,11 @@ private fun RecipeListTopBar(
                         modifier = Modifier.padding(end = 4.dp),
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
+                scrollBehavior = scrollBehavior,
             )
             Row(
                 modifier = Modifier.padding(start = 16.dp, end = 8.dp, bottom = 12.dp),
