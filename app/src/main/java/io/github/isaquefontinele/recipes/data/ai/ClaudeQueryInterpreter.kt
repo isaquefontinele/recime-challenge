@@ -14,7 +14,8 @@ import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.domain.search.QueryInterpreter
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.future.await
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.IOException
 import javax.inject.Inject
@@ -25,8 +26,9 @@ class ClaudeQueryInterpreter @Inject constructor(
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : QueryInterpreter {
 
-    override suspend fun interpret(sentence: String): RecipeQuery = runInterruptible(ioDispatcher) {
-        val message = client.get().messages().create(request(sentence))
+    override suspend fun interpret(sentence: String): RecipeQuery = withContext(ioDispatcher) {
+        // The blocking client cannot be cancelled while it looks up the host name.
+        val message = client.get().async().messages().create(request(sentence)).await()
         val stopReason = message.stopReason().orElse(null)
         // Any other stop reason (refusal, token limit, schema mismatch) can carry incomplete JSON.
         if (stopReason != StopReason.END_TURN) throw IOException("Claude stopped with $stopReason")

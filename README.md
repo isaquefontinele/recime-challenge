@@ -83,7 +83,7 @@ The app builds and runs without a key. To let Claude interpret natural-language 
 anthropic.apiKey=your-key
 ```
 
-The sentence you type in the smart search is then sent to Anthropic. Without a key, or when a request fails, a rule-based interpreter is used instead.
+The sentence you type in the smart search is then sent to Anthropic. Without a key, or when a request fails or takes more than 10 seconds, a rule-based interpreter is used instead.
 
 The key is only compiled into debug builds. Anyone can extract a key from an APK, so a production app would call its own backend, which would hold the key and limit usage.
 
@@ -151,7 +151,7 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 
 ## Testing
 
-- **85 unit tests** cover the matching rules, the search endpoint, error mapping, favourites, both query interpreters, the ViewModels and the text contrast of the two themes.
+- **87 unit tests** cover the matching rules, the search endpoint, error mapping, favourites, both query interpreters, the ViewModels and the text contrast of the two themes.
 - **6 UI tests** cover the search screen. On Android 14 and newer they also check labels and touch targets.
 - Composables have `@Preview`s for their main states, including dark theme and large text.
 

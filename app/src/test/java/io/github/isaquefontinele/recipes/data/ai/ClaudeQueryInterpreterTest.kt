@@ -6,6 +6,7 @@ import io.github.isaquefontinele.recipes.domain.model.DietaryAttribute
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
@@ -14,10 +15,16 @@ import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.io.IOException
+import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 class ClaudeQueryInterpreterTest {
 
@@ -97,6 +104,16 @@ class ClaudeQueryInterpreterTest {
 
         enqueueAnswer("""{"min_servings": null, "max_servings": 3}""")
         assertEquals(1..3, interpret("up to 3 people").servings)
+    }
+
+    @Test
+    fun `cancelling does not wait for the server`() {
+        server.enqueue(MockResponse().setHeadersDelay(3, TimeUnit.SECONDS))
+
+        val elapsed = measureTime {
+            assertNull(runBlocking { withTimeoutOrNull(500.milliseconds) { interpreter.interpret("curry") } })
+        }
+        assertTrue("Took $elapsed", elapsed < 2.seconds)
     }
 
     @Test

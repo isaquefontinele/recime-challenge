@@ -2,6 +2,7 @@ package io.github.isaquefontinele.recipes.di
 
 import com.anthropic.client.AnthropicClient
 import com.anthropic.client.okhttp.AnthropicOkHttpClient
+import com.anthropic.core.Timeout
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -23,7 +24,8 @@ object AiModule {
     @Singleton
     fun provideAnthropicClient(): AnthropicClient = AnthropicOkHttpClient.builder()
         .apiKey(BuildConfig.ANTHROPIC_API_KEY)
-        .timeout(Duration.ofSeconds(15))
+        // Some networks offer IPv6 but drop its traffic. The SDK only tries IPv4 once connecting fails.
+        .timeout(Timeout.builder().connect(Duration.ofSeconds(2)).request(Duration.ofSeconds(10)).build())
         .maxRetries(1)
         .build()
 

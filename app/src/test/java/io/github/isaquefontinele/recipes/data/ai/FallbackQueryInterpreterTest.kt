@@ -7,6 +7,7 @@ import io.github.isaquefontinele.recipes.domain.search.QueryInterpreter
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -39,6 +40,14 @@ class FallbackQueryInterpreterTest {
         val interpreter = FallbackQueryInterpreter(FakeInterpreter { throw IOException("offline") }, fallback)
 
         assertEquals("rules", interpreter.interpret("soup").text)
+    }
+
+    @Test
+    fun `fallback answers when the first interpreter takes too long`() = runTest {
+        val interpreter = FallbackQueryInterpreter(FakeInterpreter { awaitCancellation() }, fallback)
+
+        assertEquals("rules", interpreter.interpret("soup").text)
+        assertEquals(10_000, currentTime)
     }
 
     @Test
