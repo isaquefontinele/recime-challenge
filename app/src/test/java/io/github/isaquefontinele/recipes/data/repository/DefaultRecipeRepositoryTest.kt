@@ -76,6 +76,14 @@ class DefaultRecipeRepositoryTest {
     }
 
     @Test
+    fun `a recipe from the last search opens without another request`() = runTest {
+        val found = repository.searchRecipes().getOrThrow().single()
+        api.failure = IOException("offline")
+
+        assertEquals(found, repository.getRecipe("r1").getOrThrow())
+    }
+
+    @Test
     fun `unknown recipe id becomes NotFound`() = runTest {
         val error = repository.getRecipe("missing").exceptionOrNull()
         assertTrue(error is RecipeError.NotFound)

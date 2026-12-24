@@ -17,12 +17,16 @@ class DefaultRecipeRepository @Inject constructor(
     private val api: RecipeApi,
 ) : RecipeRepository {
 
+    /** The search returns complete recipes, so the details can open without another request. */
+    @Volatile
+    private var lastResults: List<Recipe> = emptyList()
+
     override suspend fun searchRecipes(query: RecipeQuery): Result<List<Recipe>> = request {
-        api.searchRecipes(query.toRequest()).recipes.map { it.toDomain() }
+        api.searchRecipes(query.toRequest()).recipes.map { it.toDomain() }.also { lastResults = it }
     }
 
     override suspend fun getRecipe(id: String): Result<Recipe> = request {
-        api.getRecipe(id).toDomain()
+        lastResults.find { it.id == id } ?: api.getRecipe(id).toDomain()
     }
 
     private suspend fun <T> request(block: suspend () -> T): Result<T> =
