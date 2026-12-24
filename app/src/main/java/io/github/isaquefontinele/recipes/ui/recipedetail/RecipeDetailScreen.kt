@@ -81,8 +81,10 @@ import io.github.isaquefontinele.recipes.ui.components.FavoriteButton
 import io.github.isaquefontinele.recipes.ui.components.IconLabel
 import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
+import io.github.isaquefontinele.recipes.ui.components.aboveSharedPhoto
 import io.github.isaquefontinele.recipes.ui.components.icon
 import io.github.isaquefontinele.recipes.ui.components.label
+import io.github.isaquefontinele.recipes.ui.components.sharedRecipePhoto
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
@@ -192,6 +194,7 @@ private fun RecipeDetailTopBar(
             }
         },
         modifier = Modifier
+            .aboveSharedPhoto()
             .onSizeChanged { barHeight = it.height }
             // Keeps the status bar icons readable on any photo.
             .background(Brush.verticalGradient(listOf(colors.surface.copy(alpha = 0.8f), Color.Transparent)))
@@ -240,7 +243,7 @@ private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues, barScro
                         barScroll.heroBottom = it.positionInRoot().y + it.size.height
                     },
                 )
-                RecipeHeader(recipe, titleModifier, modifier = Modifier.padding(horizontal = 16.dp))
+                RecipeHeader(recipe, Modifier.padding(horizontal = 16.dp), titleModifier)
                 RecipeSteps(recipe, modifier = Modifier.padding(horizontal = 16.dp))
             }
         } else {
@@ -258,7 +261,7 @@ private fun RecipeContent(recipe: Recipe, contentPadding: PaddingValues, barScro
                         .semantics { isTraversalGroup = true },
                     verticalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
-                    RecipeHeader(recipe, titleModifier)
+                    RecipeHeader(recipe, titleModifier = titleModifier)
                     RecipePhoto(recipe, modifier = Modifier.clip(MaterialTheme.shapes.large))
                 }
                 RecipeSteps(
@@ -277,6 +280,7 @@ private fun RecipePhoto(recipe: Recipe, modifier: Modifier = Modifier) {
     RecipeImage(
         recipe = recipe,
         modifier = modifier
+            .sharedRecipePhoto(recipe.id, corner = 0.dp, cornerOnOtherScreen = 16.dp)
             .fillMaxWidth()
             .aspectRatio(4f / 3f),
     )
@@ -291,7 +295,7 @@ private fun RecipeSteps(recipe: Recipe, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun RecipeHeader(recipe: Recipe, titleModifier: Modifier, modifier: Modifier = Modifier) {
+private fun RecipeHeader(recipe: Recipe, modifier: Modifier = Modifier, titleModifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             text = recipe.title,

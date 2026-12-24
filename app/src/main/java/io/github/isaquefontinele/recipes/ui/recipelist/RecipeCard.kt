@@ -39,6 +39,7 @@ import io.github.isaquefontinele.recipes.ui.components.PhotoFavoriteButton
 import io.github.isaquefontinele.recipes.ui.components.RecipeImage
 import io.github.isaquefontinele.recipes.ui.components.icon
 import io.github.isaquefontinele.recipes.ui.components.label
+import io.github.isaquefontinele.recipes.ui.components.sharedRecipePhoto
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 
@@ -63,6 +64,7 @@ fun RecipeCard(
             RecipeImage(
                 recipe = recipe,
                 modifier = Modifier
+                    .sharedRecipePhoto(recipe.id, corner = 16.dp, cornerOnOtherScreen = 0.dp)
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f),
             )

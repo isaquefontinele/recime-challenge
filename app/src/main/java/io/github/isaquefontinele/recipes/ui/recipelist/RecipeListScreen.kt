@@ -78,6 +78,7 @@ import io.github.isaquefontinele.recipes.domain.model.RecipeError
 import io.github.isaquefontinele.recipes.domain.model.RecipeQuery
 import io.github.isaquefontinele.recipes.ui.components.MessageState
 import io.github.isaquefontinele.recipes.ui.components.RecipeErrorState
+import io.github.isaquefontinele.recipes.ui.components.aboveSharedPhoto
 import io.github.isaquefontinele.recipes.ui.preview.previewRecipes
 import io.github.isaquefontinele.recipes.ui.theme.RecipesTheme
 import java.io.IOException
@@ -263,6 +264,7 @@ private fun RecipeListTopBar(
     )
     Box(
         modifier = Modifier
+            .aboveSharedPhoto()
             .background(containerColor)
             // The list runs behind the bar, so screen readers would otherwise read it before the search.
             .semantics {

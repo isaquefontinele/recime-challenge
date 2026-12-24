@@ -18,6 +18,9 @@ fun RecipeImage(recipe: Recipe, modifier: Modifier = Modifier) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
                 .data(recipe.imageUrl)
+                // The size already in memory shows while a larger one loads.
+                .memoryCacheKey(recipe.imageUrl)
+                .placeholderMemoryCacheKey(recipe.imageUrl)
                 .crossfade(true)
                 .build(),
             contentDescription = null,
