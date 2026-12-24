@@ -6,7 +6,7 @@ A native Android app, written in Kotlin with Jetpack Compose, for browsing and s
 |---|---|---|---|
 | ![Grid of recipe cards with photos](docs/screenshots/list.jpg) | ![Filter sheet with diet, servings, ingredients and instructions](docs/screenshots/filters.jpg) | ![Recipe with photo, details and ingredients](docs/screenshots/detail.jpg) | ![Grid of recipe cards in the dark theme](docs/screenshots/dark.jpg) |
 
-**Contents:** [Features](#features) · [Tech stack](#tech-stack) · [Setup](#setup) · [Architecture](#architecture) · [Key design decisions](#key-design-decisions) · [Assumptions and trade-offs](#assumptions-and-trade-offs) · [Known limitations](#known-limitations) · [Testing](#testing) · [Future improvements](#future-improvements) · [Image credits](#image-credits)
+**Contents:** [Features](#features) · [Tech stack](#tech-stack) · [Setup](#setup) · [Architecture](#architecture) · [Key design decisions](#key-design-decisions) · [Assumptions and trade-offs](#assumptions-and-trade-offs) · [Known limitations](#known-limitations) · [Testing](#testing) · [Git workflow](#git-workflow) · [Future improvements](#future-improvements) · [Image credits](#image-credits)
 
 ## Features
 
@@ -146,6 +146,10 @@ recipes.json → AssetRecipeApi → DefaultRecipeRepository → ViewModel → Co
 - **87 unit tests** cover the matching rules, the search endpoint, error mapping, favorites, both query interpreters, the ViewModels and the text contrast of the two themes.
 - **6 UI tests** cover the search screen. On Android 14 and newer they also check labels and touch targets.
 - Composables have `@Preview`s for their main states, including dark theme and large text.
+
+## Git workflow
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), such as `feat(list): ...` or `fix(ai): ...`. All commits are on `main`, without feature branches or pull requests: this is a challenge with a single developer, and the features were built one after another. On a team, I would use short-lived branches and reviewed pull requests.
 
 ## Future improvements
 
