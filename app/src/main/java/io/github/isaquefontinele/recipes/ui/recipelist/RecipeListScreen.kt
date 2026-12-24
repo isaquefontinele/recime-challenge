@@ -2,7 +2,11 @@ package io.github.isaquefontinele.recipes.ui.recipelist
 
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -141,32 +145,43 @@ fun RecipeListScreen(
         },
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
-        when {
-            uiState.isInitialLoading -> LoadingGrid(contentPadding = innerPadding)
-            uiState.error != null -> RecipeErrorState(
-                error = uiState.error,
-                title = stringResource(R.string.recipes_error_title),
-                onRetry = onRetry,
-                modifier = Modifier.padding(innerPadding),
-            )
-            uiState.isEmpty && uiState.showFavoritesOnly -> FavoritesEmptyState(
-                hasFavorites = uiState.favoriteIds.isNotEmpty(),
-                onShowAll = { onShowFavoritesOnlyChange(false) },
-                modifier = Modifier.padding(innerPadding),
-            )
-            uiState.isEmpty -> EmptyState(
-                query = uiState.query,
-                onResetFilters = { onFiltersChange(uiState.query.withoutFilters()) },
-                modifier = Modifier.padding(innerPadding),
-            )
-            else -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
-                items(items = uiState.visibleRecipes, key = { it.id }) { recipe ->
-                    RecipeCard(
-                        recipe = recipe,
-                        isFavorite = recipe.id in uiState.favoriteIds,
-                        onClick = { onRecipeClick(recipe.id) },
-                        onFavoriteToggle = { onFavoriteToggle(recipe.id) },
+        // Each side draws its own state, so the content that leaves doesn't change while it fades.
+        AnimatedContent(
+            targetState = uiState,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            label = "recipeListContent",
+            contentKey = { it.contentType },
+        ) { state ->
+            when (state.contentType) {
+                ContentType.LOADING -> LoadingGrid(contentPadding = innerPadding)
+                ContentType.ERROR -> state.error?.let { error ->
+                    RecipeErrorState(
+                        error = error,
+                        title = stringResource(R.string.recipes_error_title),
+                        onRetry = onRetry,
+                        modifier = Modifier.padding(innerPadding),
                     )
+                }
+                ContentType.NO_FAVORITES -> FavoritesEmptyState(
+                    hasFavorites = state.favoriteIds.isNotEmpty(),
+                    onShowAll = { onShowFavoritesOnlyChange(false) },
+                    modifier = Modifier.padding(innerPadding),
+                )
+                ContentType.EMPTY -> EmptyState(
+                    query = state.query,
+                    onResetFilters = { onFiltersChange(state.query.withoutFilters()) },
+                    modifier = Modifier.padding(innerPadding),
+                )
+                ContentType.RECIPES -> RecipeGrid(contentPadding = innerPadding, state = gridState) {
+                    items(items = state.visibleRecipes, key = { it.id }) { recipe ->
+                        RecipeCard(
+                            recipe = recipe,
+                            isFavorite = recipe.id in state.favoriteIds,
+                            onClick = { onRecipeClick(recipe.id) },
+                            onFavoriteToggle = { onFavoriteToggle(recipe.id) },
+                            modifier = Modifier.animateItem(),
+                        )
+                    }
                 }
             }
         }
@@ -188,6 +203,17 @@ fun RecipeListScreen(
         )
     }
 }
+
+private enum class ContentType { LOADING, ERROR, NO_FAVORITES, EMPTY, RECIPES }
+
+private val RecipeListUiState.contentType: ContentType
+    get() = when {
+        isInitialLoading -> ContentType.LOADING
+        error != null -> ContentType.ERROR
+        isEmpty && showFavoritesOnly -> ContentType.NO_FAVORITES
+        isEmpty -> ContentType.EMPTY
+        else -> ContentType.RECIPES
+    }
 
 /** A new search starts at the top. A rotation, or removing a favourite, keeps the position. */
 @OptIn(ExperimentalMaterial3Api::class)
